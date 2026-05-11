@@ -9,28 +9,30 @@
 </head>
 <body>
 
-<!-- SIDEBAR -->
+<!-- ======================== SIDEBAR ======================== -->
 <nav id="sidebar">
   <div class="sidebar-logo">
     <div class="logo-text">⚡ GainPulse</div>
     <div class="logo-sub">Customer Success Platform</div>
   </div>
-  <div class="sidebar-section">
-    <div class="sidebar-section-label">Main</div>
-    <div class="nav-item active" data-view="dashboard"><span class="nav-icon">🏠</span> Dashboard</div>
-    <div class="nav-item" data-view="customers"><span class="nav-icon">👥</span> Customers</div>
-    <div class="nav-item" data-view="health"><span class="nav-icon">❤️</span> Health Scoring</div>
-    <div class="nav-item" data-view="playbooks"><span class="nav-icon">📋</span> Playbooks</div>
-    <div class="nav-item" data-view="nps"><span class="nav-icon">📊</span> NPS &amp; Surveys</div>
-    <div class="nav-item" data-view="tasks"><span class="nav-icon">✅</span> Tasks &amp; Alerts</div>
-    <div class="nav-item" data-view="reports"><span class="nav-icon">📈</span> Reports</div>
-  </div>
-  <div class="sidebar-section">
-    <div class="sidebar-section-label">Config</div>
-    <div class="nav-item" data-view="settings"><span class="nav-icon">⚙️</span> Settings</div>
+  <div class="sidebar-scroll">
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <div class="nav-item active" data-view="dashboard"><span class="nav-icon">🏠</span> Dashboard</div>
+      <div class="nav-item" data-view="customers"><span class="nav-icon">👥</span> Customers <span class="nav-badge" id="nav-at-risk-count">4</span></div>
+      <div class="nav-item" data-view="health"><span class="nav-icon">❤️</span> Health Scoring</div>
+      <div class="nav-item" data-view="playbooks"><span class="nav-icon">📋</span> Playbooks</div>
+      <div class="nav-item" data-view="nps"><span class="nav-icon">📊</span> NPS &amp; Surveys</div>
+      <div class="nav-item" data-view="tasks"><span class="nav-icon">✅</span> Tasks &amp; Alerts <span class="nav-badge" id="nav-overdue-count">12</span></div>
+      <div class="nav-item" data-view="reports"><span class="nav-icon">📈</span> Reports</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Config</div>
+      <div class="nav-item" data-view="settings"><span class="nav-icon">⚙️</span> Settings</div>
+    </div>
   </div>
   <div class="sidebar-bottom">
-    <div class="sidebar-user">
+    <div class="sidebar-user" onclick="toggleUserMenu()">
       <div class="sidebar-avatar">AS</div>
       <div class="sidebar-user-info">
         <div class="name">Avinash Singh</div>
@@ -40,64 +42,69 @@
   </div>
 </nav>
 
-<!-- MAIN -->
+<!-- ======================== MAIN ======================== -->
 <div id="main">
+
   <!-- HEADER -->
   <header id="header">
     <div class="header-search">
       <span class="search-icon">🔍</span>
-      <input type="text" placeholder="Search accounts, tasks, playbooks…" id="globalSearch">
+      <input type="text" placeholder="Search accounts, tasks, contacts…" id="globalSearch" autocomplete="off">
     </div>
+    <div id="searchResults" style="display:none;position:absolute;top:58px;left:22px;width:360px;background:#fff;border:1px solid var(--g200);border-radius:var(--r10);box-shadow:var(--sh-lg);z-index:100;overflow:hidden"></div>
     <div class="header-right">
-      <button class="header-btn" title="Notifications" id="notifBtn" onclick="toggleNotifPanel()">
-        🔔<span class="notif-badge">5</span>
-      </button>
+      <button class="header-btn" title="Notifications" id="notifBtn" onclick="toggleNotifPanel()">🔔<span class="notif-badge" id="notifBadgeCount">5</span></button>
       <button class="header-btn" title="Help" onclick="openModal('helpModal')">❓</button>
+      <button class="header-btn" title="Keyboard shortcuts" onclick="openModal('shortcutsModal')">⌨️</button>
+      <div style="width:1px;height:22px;background:var(--g200)"></div>
       <div class="header-avatar">AS</div>
       <span class="header-username" onclick="toggleUserMenu()" style="cursor:pointer">Avinash ▾</span>
     </div>
   </header>
 
-  <!-- CONTENT AREA -->
+  <!-- CONTENT -->
   <div id="content">
 
-    <!-- ===== DASHBOARD ===== -->
+    <!-- ============================= DASHBOARD ============================= -->
     <div class="view active" id="view-dashboard">
       <div class="page-header">
         <div>
           <div class="page-title">Dashboard</div>
-          <div class="page-subtitle">Welcome back, Avinash — here's your portfolio at a glance</div>
+          <div class="page-subtitle">Welcome back, Avinash — Thursday, May 8, 2026</div>
         </div>
-        <button class="btn btn-primary" onclick="openNewAccountModal()">+ New Account</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm" onclick="openModal('exportModal')">📥 Export</button>
+          <button class="btn btn-primary" onclick="openNewAccountModal()">+ New Account</button>
+        </div>
       </div>
 
       <!-- KPI CARDS -->
       <div class="kpi-grid">
-        <div class="kpi-card">
+        <div class="kpi-card kpi-blue">
           <div class="kpi-icon">🏢</div>
           <div class="kpi-label">Total Customers</div>
           <div class="kpi-value">142</div>
-          <div class="kpi-change up">↑ 4 this month</div>
+          <div class="kpi-change up">↑ 4 added this month</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card kpi-red">
           <div class="kpi-icon">⚠️</div>
           <div class="kpi-label">At-Risk Accounts</div>
           <div class="kpi-value" style="color:var(--red)">18</div>
           <div class="kpi-change down">↑ 3 from last week</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card kpi-green">
           <div class="kpi-icon">❤️</div>
           <div class="kpi-label">Avg Health Score</div>
           <div class="kpi-value">74%</div>
-          <div class="kpi-change up">↑ 2% from last month</div>
+          <div class="kpi-change up">↑ 2pts from last month</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card kpi-gold">
           <div class="kpi-icon">💰</div>
           <div class="kpi-label">NRR This Quarter</div>
           <div class="kpi-value" style="color:var(--green)">112%</div>
-          <div class="kpi-change up">↑ 1% vs last qtr</div>
+          <div class="kpi-change up">↑ 1% vs last quarter</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card kpi-yellow">
           <div class="kpi-icon">🔄</div>
           <div class="kpi-label">Upcoming Renewals</div>
           <div class="kpi-value">23</div>
@@ -109,47 +116,64 @@
           <div class="kpi-value">47</div>
           <div class="kpi-change down">12 overdue</div>
         </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-icon">💵</div>
+          <div class="kpi-label">Total ARR Managed</div>
+          <div class="kpi-value">$4.2M</div>
+          <div class="kpi-change up">↑ $284K expansion</div>
+        </div>
+        <div class="kpi-card kpi-red">
+          <div class="kpi-icon">📉</div>
+          <div class="kpi-label">ARR at Risk</div>
+          <div class="kpi-value" style="color:var(--red)">$1.24M</div>
+          <div class="kpi-change down">29.5% of portfolio</div>
+        </div>
       </div>
 
-      <div class="grid-2-1" style="margin-bottom:16px">
-        <!-- Health Distribution Chart -->
+      <div class="grid-2-1 mb20">
+        <!-- Health Distribution -->
         <div class="card">
           <div class="card-header">
             <span class="card-title">Health Score Distribution</span>
-            <span class="badge badge-gray">Last 30 days</span>
+            <span class="badge badge-gray">142 accounts</span>
           </div>
           <div style="display:flex;gap:20px;align-items:center">
-            <div style="width:200px;height:200px;flex-shrink:0">
+            <div style="width:190px;height:190px;flex-shrink:0">
               <canvas id="healthDonut"></canvas>
             </div>
             <div style="flex:1">
-              <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;flex-direction:column;gap:11px">
                 <div>
                   <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-                    <span style="font-size:.8rem;font-weight:600;color:var(--green)">🟢 Healthy (&gt;70)</span>
-                    <span style="font-size:.8rem;font-weight:700">68 <span style="color:var(--gray-400);font-weight:400">accounts</span></span>
+                    <span style="font-size:.76rem;font-weight:600;color:var(--green)">🟢 Healthy (&gt;70)</span>
+                    <span style="font-size:.76rem;font-weight:700">68 <span style="color:var(--g400);font-weight:400">accounts</span></span>
                   </div>
-                  <div style="height:8px;background:var(--gray-100);border-radius:4px;overflow:hidden"><div style="width:47.9%;height:100%;background:var(--green);border-radius:4px"></div></div>
+                  <div style="height:7px;background:var(--g100);border-radius:4px;overflow:hidden"><div style="width:47.9%;height:100%;background:var(--green-light);border-radius:4px"></div></div>
                 </div>
                 <div>
                   <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-                    <span style="font-size:.8rem;font-weight:600;color:var(--yellow)">🟡 Neutral (40–70)</span>
-                    <span style="font-size:.8rem;font-weight:700">42 <span style="color:var(--gray-400);font-weight:400">accounts</span></span>
+                    <span style="font-size:.76rem;font-weight:600;color:var(--yellow)">🟡 Neutral (40–70)</span>
+                    <span style="font-size:.76rem;font-weight:700">42 <span style="color:var(--g400);font-weight:400">accounts</span></span>
                   </div>
-                  <div style="height:8px;background:var(--gray-100);border-radius:4px;overflow:hidden"><div style="width:29.6%;height:100%;background:var(--yellow);border-radius:4px"></div></div>
+                  <div style="height:7px;background:var(--g100);border-radius:4px;overflow:hidden"><div style="width:29.6%;height:100%;background:var(--yellow-light);border-radius:4px"></div></div>
                 </div>
                 <div>
                   <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-                    <span style="font-size:.8rem;font-weight:600;color:var(--red)">🔴 At-Risk (&lt;40)</span>
-                    <span style="font-size:.8rem;font-weight:700">32 <span style="color:var(--gray-400);font-weight:400">accounts</span></span>
+                    <span style="font-size:.76rem;font-weight:600;color:var(--red)">🔴 At-Risk (&lt;40)</span>
+                    <span style="font-size:.76rem;font-weight:700">32 <span style="color:var(--g400);font-weight:400">accounts</span></span>
                   </div>
-                  <div style="height:8px;background:var(--gray-100);border-radius:4px;overflow:hidden"><div style="width:22.5%;height:100%;background:var(--red);border-radius:4px"></div></div>
+                  <div style="height:7px;background:var(--g100);border-radius:4px;overflow:hidden"><div style="width:22.5%;height:100%;background:var(--red-light);border-radius:4px"></div></div>
                 </div>
               </div>
-              <div style="margin-top:16px;padding:12px;background:var(--gray-bg);border-radius:8px">
-                <div style="font-size:.72rem;color:var(--gray-400)">Revenue at Risk</div>
-                <div style="font-size:1.4rem;font-weight:700;color:var(--red)">$1.24M</div>
-                <div style="font-size:.7rem;color:var(--gray-400)">ARR tied to at-risk accounts</div>
+              <div style="margin-top:14px;padding:11px;background:var(--g50);border-radius:var(--r8);border:1px solid var(--g100)">
+                <div style="font-size:.68rem;color:var(--g400);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin-bottom:4px">Revenue at Risk</div>
+                <div style="font-size:1.35rem;font-weight:800;color:var(--red)">$1.24M</div>
+                <div style="font-size:.68rem;color:var(--g400);margin-top:2px">ARR tied to at-risk accounts (22.5% of portfolio)</div>
+              </div>
+              <div style="margin-top:8px;padding:11px;background:var(--green-bg);border-radius:var(--r8);border:1px solid #bbf7d0">
+                <div style="font-size:.68rem;color:var(--green);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin-bottom:4px">Expansion ARR (Q2)</div>
+                <div style="font-size:1.1rem;font-weight:800;color:var(--green)">$284K</div>
+                <div style="font-size:.68rem;color:var(--g500);margin-top:2px">From upsells &amp; seat expansions</div>
               </div>
             </div>
           </div>
@@ -159,123 +183,125 @@
         <div class="card">
           <div class="card-header">
             <span class="card-title">Recent Activity</span>
-            <a href="#" style="font-size:.72rem;color:var(--gold)" onclick="event.preventDefault();navigateTo('customers')">View all</a>
+            <a href="#" style="font-size:.7rem;color:var(--gold)" onclick="event.preventDefault();navigateTo('customers')">View all →</a>
           </div>
-          <div class="activity-item">
-            <div class="activity-dot" style="background:var(--red)"></div>
-            <div>
-              <div class="activity-text"><strong>Acme Corp</strong> health score dropped to 42</div>
-              <div class="activity-time">2 hours ago</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot" style="background:var(--blue)"></div>
-            <div>
-              <div class="activity-text">Renewal reminder sent to <strong>TechFlow Inc</strong></div>
-              <div class="activity-time">4 hours ago</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot" style="background:var(--green)"></div>
-            <div>
-              <div class="activity-text">QBR completed with <strong>DataSync Pro</strong> — score 91</div>
-              <div class="activity-time">Yesterday, 3:15 PM</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot" style="background:var(--yellow)"></div>
-            <div>
-              <div class="activity-text"><strong>NovaBridge</strong> opened 3 critical support tickets</div>
-              <div class="activity-time">Yesterday, 11:00 AM</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot" style="background:var(--green)"></div>
-            <div>
-              <div class="activity-text"><strong>Meridian AI</strong> expanded to 50 additional seats</div>
-              <div class="activity-time">2 days ago</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot" style="background:var(--blue)"></div>
-            <div>
-              <div class="activity-text">EBR scheduled with <strong>FinTrack</strong> for May 15</div>
-              <div class="activity-time">2 days ago</div>
-            </div>
-          </div>
+          <div id="dashActivityFeed"></div>
         </div>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2 mb20">
         <!-- NRR Chart -->
         <div class="card">
           <div class="card-header">
             <span class="card-title">Net Revenue Retention (NRR)</span>
-            <span class="badge badge-green">↑ 112% this quarter</span>
+            <span class="badge badge-green">↑ 112% Q2 2026</span>
           </div>
-          <canvas id="nrrChart" height="120"></canvas>
+          <canvas id="nrrChart" height="130"></canvas>
         </div>
 
         <!-- Upcoming Tasks -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Upcoming Tasks</span>
+            <span class="card-title">Priority Tasks</span>
             <button class="btn btn-sm btn-secondary" onclick="navigateTo('tasks')">View all</button>
           </div>
-          <div class="task-item">
-            <div class="task-check" onclick="toggleCheck(this)"></div>
-            <div>
-              <div class="task-title">Send renewal proposal — TechFlow Inc</div>
-              <div class="task-meta">Due May 5 · <span class="priority-high">HIGH</span></div>
-            </div>
+          <div id="dashTasks"></div>
+        </div>
+      </div>
+
+      <!-- Renewal Pipeline -->
+      <div class="card mb20">
+        <div class="card-header">
+          <span class="card-title">Renewal Pipeline</span>
+          <span class="badge badge-gray">23 renewals in next 90 days</span>
+        </div>
+        <div class="grid-3" id="renewalPipeline"></div>
+      </div>
+
+      <div class="grid-2">
+        <!-- ARR by Segment -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">ARR by Customer Segment</span>
+            <span class="badge badge-gold">Total: $4.2M</span>
           </div>
-          <div class="task-item">
-            <div class="task-check" onclick="toggleCheck(this)"></div>
-            <div>
-              <div class="task-title">Schedule QBR with Meridian AI</div>
-              <div class="task-meta">Due May 7 · <span class="priority-med">MED</span></div>
-            </div>
+          <div id="arrSegmentBars"></div>
+          <canvas id="arrSegChart" height="120" style="margin-top:12px"></canvas>
+        </div>
+        <!-- CSM Quick Leaderboard -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">CSM Quick Stats</span>
+            <button class="btn btn-sm btn-secondary" onclick="navigateTo('reports')">Full Report</button>
           </div>
-          <div class="task-item">
-            <div class="task-check" onclick="toggleCheck(this)"></div>
-            <div>
-              <div class="task-title">Review health drop — NovaBridge</div>
-              <div class="task-meta">Due Today · <span class="priority-high">HIGH</span></div>
-            </div>
-          </div>
-          <div class="task-item">
-            <div class="task-check" onclick="toggleCheck(this)"></div>
-            <div>
-              <div class="task-title">Prep EBR deck for FinTrack</div>
-              <div class="task-meta">Due May 10 · <span class="priority-med">MED</span></div>
-            </div>
-          </div>
+          <div id="dashCsmStats"></div>
         </div>
       </div>
     </div>
 
-    <!-- ===== CUSTOMERS ===== -->
+    <!-- ============================= CUSTOMERS ============================= -->
     <div class="view" id="view-customers">
       <div class="page-header">
         <div>
           <div class="page-title">Customers</div>
-          <div class="page-subtitle">142 accounts across all segments</div>
+          <div class="page-subtitle">142 accounts across all segments — 20 shown in demo</div>
         </div>
-        <button class="btn btn-primary" onclick="openNewAccountModal()">+ Add Account</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm" onclick="openModal('exportModal')">📥 Export CSV</button>
+          <button class="btn btn-primary" onclick="openNewAccountModal()">+ Add Account</button>
+        </div>
+      </div>
+
+      <!-- Summary row -->
+      <div class="grid-4 mb14">
+        <div class="stat-box">
+          <div class="stat-box-label">Total ARR</div>
+          <div class="stat-box-value" id="cust-total-arr">$2.87M</div>
+          <div class="stat-box-change up" style="color:var(--green)">↑ $284K expansion</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Avg Health Score</div>
+          <div class="stat-box-value" id="cust-avg-health">68%</div>
+          <div class="stat-box-change up" style="color:var(--green)">↑ 2pts this month</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">At-Risk ARR</div>
+          <div class="stat-box-value" style="color:var(--red)">$273K</div>
+          <div class="stat-box-change down" style="color:var(--red)">4 accounts below 40</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Renewals (30d)</div>
+          <div class="stat-box-value">7 accounts</div>
+          <div class="stat-box-change neutral" style="color:var(--g400)">$540K ARR due</div>
+        </div>
       </div>
 
       <div class="card">
-        <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
           <div class="search-box">
             <span class="icon">🔍</span>
-            <input type="text" placeholder="Search accounts…" id="customerSearch" oninput="filterCustomers()">
+            <input type="text" placeholder="Search by name, industry, CSM…" id="customerSearch" oninput="filterCustomers()">
           </div>
           <div class="filter-pills" id="customerFilter">
             <div class="pill active" data-filter="all" onclick="setCustomerFilter(this,'all')">All (20)</div>
             <div class="pill" data-filter="healthy" onclick="setCustomerFilter(this,'healthy')">🟢 Healthy</div>
             <div class="pill" data-filter="neutral" onclick="setCustomerFilter(this,'neutral')">🟡 Neutral</div>
             <div class="pill" data-filter="risk" onclick="setCustomerFilter(this,'risk')">🔴 At-Risk</div>
-            <div class="pill" data-filter="churned" onclick="setCustomerFilter(this,'churned')">⚫ Churned</div>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
+            <select class="form-input" style="width:auto;padding:5px 24px 5px 8px;font-size:.74rem" id="csmFilter" onchange="filterCustomers()">
+              <option value="">All CSMs</option>
+              <option>Avinash Singh</option>
+              <option>Priya Mehta</option>
+              <option>James Okafor</option>
+              <option>Lena Schmidt</option>
+            </select>
+            <select class="form-input" style="width:auto;padding:5px 24px 5px 8px;font-size:.74rem" id="sortBy" onchange="filterCustomers()">
+              <option value="name">Sort: Name</option>
+              <option value="health">Sort: Health ↓</option>
+              <option value="arr">Sort: ARR ↓</option>
+              <option value="renewal">Sort: Renewal</option>
+            </select>
           </div>
         </div>
         <div class="table-wrap">
@@ -284,27 +310,30 @@
               <tr>
                 <th>Company</th>
                 <th>Industry</th>
+                <th>Tier</th>
                 <th>ARR</th>
                 <th>Health Score</th>
+                <th>Product Usage</th>
                 <th>CSM</th>
                 <th>Last Activity</th>
-                <th>Renewal Date</th>
+                <th>Renewal</th>
+                <th>NPS</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody id="customerTbody"></tbody>
           </table>
         </div>
+        <div id="custTableFooter" style="font-size:.72rem;color:var(--g400);margin-top:10px;padding-top:10px;border-top:1px solid var(--g100)"></div>
       </div>
     </div>
 
-    <!-- ===== CUSTOMER DETAIL ===== -->
+    <!-- ============================= CUSTOMER DETAIL ============================= -->
     <div class="view" id="view-customer-detail">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
-        <button class="btn btn-sm btn-secondary" onclick="navigateTo('customers')">← Back</button>
-        <span style="font-size:.8rem;color:var(--gray-400)">Customers</span>
-        <span style="font-size:.8rem;color:var(--gray-400)">/</span>
-        <span style="font-size:.8rem;color:var(--gray-800)" id="detailBreadcrumb">Account Detail</span>
+      <div class="breadcrumb">
+        <span class="breadcrumb-item link" onclick="navigateTo('customers')">← Customers</span>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-item" id="detailBreadcrumb">Account Detail</span>
       </div>
 
       <div class="detail-header" id="detailHeader"></div>
@@ -314,42 +343,56 @@
         <button class="tab-btn" onclick="switchDetailTab(this,'timeline')">Timeline</button>
         <button class="tab-btn" onclick="switchDetailTab(this,'playbooks')">Playbooks</button>
         <button class="tab-btn" onclick="switchDetailTab(this,'nps-tab')">NPS</button>
+        <button class="tab-btn" onclick="switchDetailTab(this,'tasks-tab')">Tasks</button>
         <button class="tab-btn" onclick="switchDetailTab(this,'notes')">Notes</button>
+        <button class="tab-btn" onclick="switchDetailTab(this,'contacts')">Contacts</button>
       </div>
 
+      <!-- Overview Tab -->
       <div class="tab-panel active" id="detail-overview">
-        <div class="grid-2">
+        <div class="grid-2 mb14">
           <div>
-            <div class="card" style="margin-bottom:16px">
-              <div class="card-header"><span class="card-title">Health Score</span></div>
+            <div class="card mb14">
+              <div class="card-header"><span class="card-title">Health Score</span><button class="btn btn-xs btn-secondary" onclick="openModal('logActivityModal')">Log Activity</button></div>
               <div class="gauge-wrap" id="detailGauge"></div>
               <div id="detailMetrics"></div>
             </div>
             <div class="card">
-              <div class="card-header"><span class="card-title">Key Contacts</span></div>
-              <div id="detailContacts"></div>
+              <div class="card-header"><span class="card-title">Account Tags</span></div>
+              <div id="detailTags" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px"></div>
+              <div class="card-header" style="margin-top:8px;margin-bottom:8px"><span class="card-title" style="font-size:.8rem">Executive Sponsor</span></div>
+              <div id="detailSponsor"></div>
             </div>
           </div>
           <div>
-            <div class="card" style="margin-bottom:16px">
+            <div class="card mb14">
               <div class="card-header"><span class="card-title">Subscription Details</span></div>
               <div id="detailSubscription"></div>
             </div>
+            <div class="card mb14">
+              <div class="card-header"><span class="card-title">Health Trend (6 months)</span></div>
+              <canvas id="detailHealthChart" height="120"></canvas>
+            </div>
             <div class="card">
-              <div class="card-header"><span class="card-title">Health Trend</span></div>
-              <canvas id="detailHealthChart" height="130"></canvas>
+              <div class="card-header"><span class="card-title">Product Adoption</span></div>
+              <div id="detailAdoption"></div>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- Timeline Tab -->
       <div class="tab-panel" id="detail-timeline">
         <div class="card">
-          <div class="card-header"><span class="card-title">Activity Timeline</span></div>
+          <div class="card-header">
+            <span class="card-title">Activity Timeline</span>
+            <button class="btn btn-sm btn-primary" onclick="openLogActivityModal()">+ Log Activity</button>
+          </div>
           <div class="timeline" id="detailTimeline"></div>
         </div>
       </div>
 
+      <!-- Playbooks Tab -->
       <div class="tab-panel" id="detail-playbooks">
         <div class="card">
           <div class="card-header">
@@ -360,6 +403,7 @@
         </div>
       </div>
 
+      <!-- NPS Tab -->
       <div class="tab-panel" id="detail-nps-tab">
         <div class="grid-2">
           <div class="card">
@@ -374,6 +418,18 @@
         </div>
       </div>
 
+      <!-- Tasks Tab -->
+      <div class="tab-panel" id="detail-tasks-tab">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Account Tasks</span>
+            <button class="btn btn-sm btn-primary" onclick="openNewTaskModal()">+ New Task</button>
+          </div>
+          <div id="detailTasksList"></div>
+        </div>
+      </div>
+
+      <!-- Notes Tab -->
       <div class="tab-panel" id="detail-notes">
         <div class="card">
           <div class="card-header">
@@ -383,35 +439,91 @@
           <div id="detailNotes"></div>
         </div>
       </div>
+
+      <!-- Contacts Tab -->
+      <div class="tab-panel" id="detail-contacts">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Key Contacts</span>
+            <button class="btn btn-sm btn-secondary" onclick="openModal('contactModal')">+ Add Contact</button>
+          </div>
+          <div id="detailContactsList"></div>
+        </div>
+      </div>
     </div>
 
-    <!-- ===== HEALTH SCORING ===== -->
+    <!-- ============================= HEALTH SCORING ============================= -->
     <div class="view" id="view-health">
       <div class="page-header">
         <div>
           <div class="page-title">Health Scoring</div>
-          <div class="page-subtitle">Configure weights and view account risk</div>
+          <div class="page-subtitle">Configure metric weights and review risk across your portfolio</div>
         </div>
+        <button class="btn btn-primary" onclick="saveWeights()">💾 Save Weights</button>
       </div>
 
-      <div class="grid-2" style="margin-bottom:16px">
+      <div class="grid-2 mb20">
         <div class="card">
-          <div class="card-header"><span class="card-title">Score Weights</span><span id="weightTotal" class="weight-total weight-ok">Total: 100%</span></div>
-          <p style="font-size:.78rem;color:var(--gray-400);margin-bottom:16px">Drag sliders to adjust each factor's contribution to the overall health score.</p>
+          <div class="card-header">
+            <span class="card-title">Score Weight Configuration</span>
+            <span id="weightTotal" class="weight-total weight-ok">Total: 100%</span>
+          </div>
+          <p style="font-size:.76rem;color:var(--g400);margin-bottom:14px;line-height:1.6">Drag sliders to adjust each signal's contribution to the overall health score. Total must equal 100%.</p>
           <div id="sliders"></div>
+          <div style="margin-top:14px;padding:12px;background:var(--gold-bg);border-radius:var(--r8);border:1px solid rgba(201,168,76,.3)">
+            <div style="font-size:.72rem;font-weight:600;color:var(--navy);margin-bottom:4px">💡 Weight Impact Preview</div>
+            <div style="font-size:.72rem;color:var(--g600)" id="weightPreview">Adjust sliders to see which accounts are most affected by your weight changes.</div>
+          </div>
         </div>
-        <div class="card">
-          <div class="card-header"><span class="card-title">Weight Distribution</span></div>
-          <canvas id="weightChart" height="200"></canvas>
+        <div>
+          <div class="card mb14">
+            <div class="card-header"><span class="card-title">Weight Distribution</span></div>
+            <canvas id="weightChart" height="200"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Score Thresholds</span></div>
+            <div class="seg-row">
+              <span class="seg-name" style="color:var(--green);font-weight:600">🟢 Healthy</span>
+              <div class="seg-bar-wrap"><div class="seg-bar-fill" style="width:47.9%;background:var(--green-light)"></div></div>
+              <span class="seg-val">Score ≥ 70</span>
+            </div>
+            <div class="seg-row">
+              <span class="seg-name" style="color:var(--yellow);font-weight:600">🟡 Neutral</span>
+              <div class="seg-bar-wrap"><div class="seg-bar-fill" style="width:29.6%;background:var(--yellow-light)"></div></div>
+              <span class="seg-val">40 – 69</span>
+            </div>
+            <div class="seg-row">
+              <span class="seg-name" style="color:var(--red);font-weight:600">🔴 At-Risk</span>
+              <div class="seg-bar-wrap"><div class="seg-bar-fill" style="width:22.5%;background:var(--red-light)"></div></div>
+              <span class="seg-val">Score &lt; 40</span>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header"><span class="card-title">Accounts by Health Score</span><span class="badge badge-gray">All Segments</span></div>
+        <div class="card-header">
+          <span class="card-title">All Accounts — Health Breakdown</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="text" class="form-input" style="width:180px;padding:5px 9px;font-size:.74rem" placeholder="Filter accounts…" id="healthTableSearch" oninput="renderHealthTable()">
+            <span class="badge badge-gray" id="healthTableCount">20 accounts</span>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Company</th><th>Health Score</th><th>Trend</th><th>Product Usage</th><th>Support</th><th>NPS</th><th>Engagement</th><th>License</th><th>Risk</th></tr>
+              <tr>
+                <th>Company</th>
+                <th>Overall Score</th>
+                <th>Trend</th>
+                <th>Product Usage</th>
+                <th>Support Health</th>
+                <th>NPS</th>
+                <th>Engagement</th>
+                <th>License Util.</th>
+                <th>ARR</th>
+                <th>Risk Level</th>
+              </tr>
             </thead>
             <tbody id="healthTableBody"></tbody>
           </table>
@@ -419,70 +531,181 @@
       </div>
     </div>
 
-    <!-- ===== PLAYBOOKS ===== -->
+    <!-- ============================= PLAYBOOKS ============================= -->
     <div class="view" id="view-playbooks">
       <div class="page-header">
         <div>
           <div class="page-title">Playbooks</div>
-          <div class="page-subtitle">8 playbooks active across your portfolio</div>
+          <div class="page-subtitle" id="playbookSubtitle">10 playbooks active across your portfolio</div>
         </div>
         <button class="btn btn-primary" onclick="openModal('playbookModal')">+ Create Playbook</button>
       </div>
+
+      <!-- Playbook stats -->
+      <div class="grid-4 mb14">
+        <div class="stat-box">
+          <div class="stat-box-label">Active Playbooks</div>
+          <div class="stat-box-value">10</div>
+          <div class="stat-box-change" style="color:var(--g400)">All triggered automatically</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Accounts Enrolled</div>
+          <div class="stat-box-value">84</div>
+          <div class="stat-box-change up" style="color:var(--green)">59% of portfolio</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Steps Completed</div>
+          <div class="stat-box-value">312 / 560</div>
+          <div class="stat-box-change" style="color:var(--g400)">55.7% completion rate</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Avg Completion</div>
+          <div class="stat-box-value">47%</div>
+          <div class="stat-box-change up" style="color:var(--green)">↑ 8% from last month</div>
+        </div>
+      </div>
+
       <div id="playbookList"></div>
     </div>
 
-    <!-- ===== NPS & SURVEYS ===== -->
+    <!-- ============================= NPS & SURVEYS ============================= -->
     <div class="view" id="view-nps">
       <div class="page-header">
         <div>
           <div class="page-title">NPS &amp; Surveys</div>
-          <div class="page-subtitle">Net Promoter Score across your portfolio</div>
+          <div class="page-subtitle">Net Promoter Score and survey responses across your portfolio</div>
         </div>
         <button class="btn btn-primary" onclick="openModal('surveyModal')">📤 Send Survey</button>
       </div>
 
-      <div class="grid-3" style="margin-bottom:16px">
+      <!-- NPS summary row -->
+      <div class="grid-3 mb20">
         <div class="card" style="text-align:center">
-          <div style="font-size:.78rem;color:var(--gray-400);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Overall NPS</div>
+          <div style="font-size:.7rem;color:var(--g400);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;font-weight:600">Overall NPS Score</div>
           <div class="nps-big">47</div>
-          <div style="font-size:.78rem;color:var(--gray-400);margin-top:4px">World Class (&gt;50 = Excellent)</div>
-          <div class="nps-breakdown" style="justify-content:center">
-            <div class="nps-seg"><div class="pct promoter">54%</div><div class="lbl">Promoters</div></div>
-            <div class="nps-seg"><div class="pct passive">28%</div><div class="lbl">Passives</div></div>
-            <div class="nps-seg"><div class="pct detractor">18%</div><div class="lbl">Detractors</div></div>
+          <div style="font-size:.74rem;color:var(--g500);margin-top:6px">Good (50+ = Excellent)</div>
+          <div class="nps-breakdown" style="justify-content:center;margin-top:14px">
+            <div class="nps-seg"><div class="pct promoter">54%</div><div class="lbl">Promoters (9–10)</div></div>
+            <div class="nps-seg"><div class="pct passive">28%</div><div class="lbl">Passives (7–8)</div></div>
+            <div class="nps-seg"><div class="pct detractor">18%</div><div class="lbl">Detractors (0–6)</div></div>
+          </div>
+          <div style="margin-top:14px;padding:10px;background:var(--g50);border-radius:var(--r8);border:1px solid var(--g100)">
+            <div style="font-size:.7rem;color:var(--g500)">Survey Response Rate</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--navy)">68%</div>
           </div>
         </div>
         <div class="card" style="grid-column:span 2">
           <div class="card-header"><span class="card-title">NPS Trend — Last 6 Quarters</span></div>
-          <canvas id="npsTrendChart" height="120"></canvas>
+          <canvas id="npsTrendChart" height="130"></canvas>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px">
+            <div style="text-align:center;padding:8px;background:var(--green-bg);border-radius:var(--r8)">
+              <div style="font-size:1.1rem;font-weight:800;color:var(--green)">+16pts</div>
+              <div style="font-size:.68rem;color:var(--g500)">YoY Improvement</div>
+            </div>
+            <div style="text-align:center;padding:8px;background:var(--blue-bg);border-radius:var(--r8)">
+              <div style="font-size:1.1rem;font-weight:800;color:var(--blue)">142</div>
+              <div style="font-size:.68rem;color:var(--g500)">Surveys Sent</div>
+            </div>
+            <div style="text-align:center;padding:8px;background:var(--gold-bg);border-radius:var(--r8)">
+              <div style="font-size:1.1rem;font-weight:800;color:#92660a">97</div>
+              <div style="font-size:.68rem;color:var(--g500)">Responses Received</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NPS by Segment -->
+      <div class="grid-2 mb20">
+        <div class="card">
+          <div class="card-header"><span class="card-title">NPS by Customer Segment</span></div>
+          <div id="npsBySegment"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Response Categories</span></div>
+          <canvas id="npsBarChart" height="160"></canvas>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header"><span class="card-title">Recent Survey Responses</span><span class="badge badge-gray">12 responses</span></div>
+        <div class="card-header">
+          <span class="card-title">All Survey Responses</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="filter-pills" id="npsFilter">
+              <div class="pill active" data-nf="all" onclick="setNpsFilter(this,'all')">All</div>
+              <div class="pill" data-nf="promoter" onclick="setNpsFilter(this,'promoter')">Promoters</div>
+              <div class="pill" data-nf="passive" onclick="setNpsFilter(this,'passive')">Passives</div>
+              <div class="pill" data-nf="detractor" onclick="setNpsFilter(this,'detractor')">Detractors</div>
+            </div>
+            <span class="badge badge-gray" id="npsTableCount">15 responses</span>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Respondent</th><th>Company</th><th>Score</th><th>Verbatim</th><th>Date</th></tr></thead>
+            <thead><tr><th>Respondent</th><th>Company</th><th>Score</th><th>Category</th><th>Verbatim Feedback</th><th>Sent Date</th><th>Actions</th></tr></thead>
             <tbody id="npsTableBody"></tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- ===== TASKS & ALERTS ===== -->
+    <!-- ============================= TASKS & ALERTS ============================= -->
     <div class="view" id="view-tasks">
       <div class="page-header">
         <div>
           <div class="page-title">Tasks &amp; Alerts</div>
-          <div class="page-subtitle">47 open tasks across your portfolio</div>
+          <div class="page-subtitle">47 open tasks across your portfolio — 12 overdue</div>
         </div>
-        <button class="btn btn-primary" onclick="openNewTaskModal()">+ New Task</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm" onclick="markAllTasksDone()">✅ Mark All Done</button>
+          <button class="btn btn-primary" onclick="openNewTaskModal()">+ New Task</button>
+        </div>
       </div>
 
       <div class="alert-banner">
         <span class="alert-icon">🚨</span>
-        <span class="alert-text">3 accounts dropped health score this week — Acme Corp, NovaBridge, SwiftOps</span>
-        <button class="btn btn-sm btn-danger" style="margin-left:auto" onclick="showAtRiskAccounts()">View Accounts</button>
+        <span class="alert-text"><strong>3 accounts</strong> dropped health score this week — Acme Corp (42), NovaBridge (28), SwiftOps (19). Immediate action recommended.</span>
+        <button class="btn btn-sm btn-danger" style="margin-left:auto;flex-shrink:0" onclick="showAtRiskAccounts()">View Accounts</button>
+      </div>
+
+      <!-- Task stats -->
+      <div class="grid-4 mb14">
+        <div class="stat-box">
+          <div class="stat-box-label">Total Open</div>
+          <div class="stat-box-value">47</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Overdue</div>
+          <div class="stat-box-value" style="color:var(--red)">12</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Due Today</div>
+          <div class="stat-box-value" style="color:var(--yellow)">5</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Upcoming</div>
+          <div class="stat-box-value" style="color:var(--green)">30</div>
+        </div>
+      </div>
+
+      <!-- Task filter -->
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+        <div class="search-box">
+          <span class="icon">🔍</span>
+          <input type="text" placeholder="Search tasks…" id="taskSearch" oninput="renderTasks()">
+        </div>
+        <select class="form-input" style="width:auto;padding:5px 24px 5px 8px;font-size:.74rem" id="taskAssigneeFilter" onchange="renderTasks()">
+          <option value="">All Assignees</option>
+          <option>Avinash Singh</option>
+          <option>Priya Mehta</option>
+          <option>James Okafor</option>
+          <option>Lena Schmidt</option>
+        </select>
+        <select class="form-input" style="width:auto;padding:5px 24px 5px 8px;font-size:.74rem" id="taskPriorityFilter" onchange="renderTasks()">
+          <option value="">All Priorities</option>
+          <option value="high">High</option>
+          <option value="med">Medium</option>
+          <option value="low">Low</option>
+        </select>
       </div>
 
       <div class="card">
@@ -490,48 +713,72 @@
         <div id="tasksOverdue"></div>
         <div class="task-group-label" style="color:var(--yellow)">🟡 Due Today (5)</div>
         <div id="tasksToday"></div>
-        <div class="task-group-label">🟢 Upcoming</div>
+        <div class="task-group-label" style="color:var(--green)">🟢 Upcoming</div>
         <div id="tasksUpcoming"></div>
       </div>
     </div>
 
-    <!-- ===== REPORTS ===== -->
+    <!-- ============================= REPORTS ============================= -->
     <div class="view" id="view-reports">
       <div class="page-header">
         <div>
           <div class="page-title">Reports &amp; Analytics</div>
-          <div class="page-subtitle">Portfolio performance and CSM insights</div>
+          <div class="page-subtitle">Deep-dive into portfolio performance, CSM metrics, and customer health</div>
         </div>
-        <button class="btn btn-secondary">📥 Export</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary" onclick="openModal('exportModal')">📥 Export</button>
+          <button class="btn btn-primary" onclick="openModal('scheduleReportModal')">📅 Schedule Report</button>
+        </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:16px">
+      <!-- Report cards -->
+      <div class="grid-4 mb20">
         <div class="report-card" onclick="openReportDetail('churn')">
           <div class="report-icon">📉</div>
           <div class="report-name">Churn Risk Report</div>
-          <div class="report-desc">18 accounts at risk, $1.24M ARR exposure</div>
+          <div class="report-desc">18 accounts at risk, $1.24M ARR exposure — prioritized by urgency</div>
         </div>
         <div class="report-card" onclick="openReportDetail('nrr')">
           <div class="report-icon">💹</div>
           <div class="report-name">NRR Analysis</div>
-          <div class="report-desc">112% NRR — expansion exceeding churn</div>
+          <div class="report-desc">112% NRR — expansion is outpacing churn by $266K this quarter</div>
         </div>
         <div class="report-card" onclick="openReportDetail('csm')">
           <div class="report-icon">🏆</div>
           <div class="report-name">CSM Performance</div>
-          <div class="report-desc">Leaderboard, task completion, renewal rates</div>
+          <div class="report-desc">Leaderboard, task completion rates, renewal win rates by CSM</div>
         </div>
         <div class="report-card" onclick="openReportDetail('adoption')">
           <div class="report-icon">📱</div>
-          <div class="report-name">Product Adoption Report</div>
-          <div class="report-desc">Feature usage, DAU/MAU, activation rates</div>
+          <div class="report-name">Product Adoption</div>
+          <div class="report-desc">Feature usage, DAU/MAU, activation rates by segment</div>
+        </div>
+        <div class="report-card" onclick="openReportDetail('renewal')">
+          <div class="report-icon">🔄</div>
+          <div class="report-name">Renewal Forecast</div>
+          <div class="report-desc">23 renewals in next 90 days — $2.1M ARR. 14 on track, 9 at risk.</div>
+        </div>
+        <div class="report-card" onclick="openReportDetail('engagement')">
+          <div class="report-icon">📡</div>
+          <div class="report-name">Engagement Report</div>
+          <div class="report-desc">Login frequency, feature depth, champion engagement scores</div>
+        </div>
+        <div class="report-card" onclick="openReportDetail('support')">
+          <div class="report-icon">🎫</div>
+          <div class="report-name">Support Tickets</div>
+          <div class="report-desc">Open tickets, CSAT trends, P1/P2 volume by account and segment</div>
+        </div>
+        <div class="report-card" onclick="openReportDetail('expansion')">
+          <div class="report-icon">🚀</div>
+          <div class="report-name">Expansion Pipeline</div>
+          <div class="report-desc">12 accounts ready for upsell — $384K expansion ARR opportunity</div>
         </div>
       </div>
 
-      <div class="grid-2-1">
+      <div class="grid-2-1 mb20">
         <div class="card">
-          <div class="card-header"><span class="card-title">NRR Over Time</span><span class="badge badge-green">Q2 2026: 112%</span></div>
-          <canvas id="reportNrrChart" height="150"></canvas>
+          <div class="card-header"><span class="card-title">NRR Over Time — Q1 2025 to Q2 2026</span><span class="badge badge-green">Q2 2026: 112%</span></div>
+          <canvas id="reportNrrChart" height="140"></canvas>
         </div>
         <div class="card">
           <div class="card-header"><span class="card-title">At-Risk ARR by Segment</span></div>
@@ -539,75 +786,196 @@
         </div>
       </div>
 
-      <div class="card" style="margin-top:16px">
-        <div class="card-header"><span class="card-title">CSM Leaderboard</span></div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">CSM Leaderboard — Q2 2026</span></div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Rank</th><th>CSM Name</th><th>Accounts</th><th>Avg Health</th><th>NRR</th><th>Tasks Done</th><th>Renewals Won</th></tr></thead>
+            <thead><tr><th>Rank</th><th>CSM Name</th><th>Accounts</th><th>Avg Health</th><th>NRR</th><th>Tasks Done</th><th>Renewals Won</th><th>CSAT</th><th>Expansion ARR</th></tr></thead>
             <tbody id="csmLeaderboard"></tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- ===== SETTINGS ===== -->
+    <!-- ============================= SETTINGS ============================= -->
     <div class="view" id="view-settings">
       <div class="page-header">
         <div>
           <div class="page-title">Settings</div>
-          <div class="page-subtitle">Manage your account preferences and integrations</div>
+          <div class="page-subtitle">Manage account preferences, integrations, and platform configuration</div>
         </div>
       </div>
-      <div class="grid-2">
-        <div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchSettingsTab(this,'notif')">🔔 Notifications</button>
+        <button class="tab-btn" onclick="switchSettingsTab(this,'profile')">👤 Profile</button>
+        <button class="tab-btn" onclick="switchSettingsTab(this,'integrations')">🔌 Integrations</button>
+        <button class="tab-btn" onclick="switchSettingsTab(this,'thresholds')">🎯 Thresholds</button>
+        <button class="tab-btn" onclick="switchSettingsTab(this,'team')">👥 Team</button>
+        <button class="tab-btn" onclick="switchSettingsTab(this,'billing')">💳 Billing</button>
+      </div>
+
+      <!-- Notifications -->
+      <div class="tab-panel active" id="settings-notif">
+        <div class="grid-2">
           <div class="settings-group">
-            <div class="settings-group-title">🔔 Notifications</div>
+            <div class="settings-group-title">Alert Notifications</div>
             <div class="setting-row"><div><div class="setting-label">Health Score Alerts</div><div class="setting-desc">Notify when account drops below threshold</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="setting-row"><div><div class="setting-label">Renewal Reminders</div><div class="setting-desc">30/60/90 day renewal alerts</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="setting-row"><div><div class="setting-label">NPS Survey Results</div><div class="setting-desc">Alert on new NPS responses</div></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
-            <div class="setting-row"><div><div class="setting-label">Task Overdue Reminders</div><div class="setting-desc">Daily digest of overdue tasks</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="setting-row"><div><div class="setting-label">Weekly Portfolio Summary</div><div class="setting-desc">Every Monday at 8:00 AM</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><div><div class="setting-label">Renewal Reminders</div><div class="setting-desc">30/60/90 day renewal alerts via email</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><div><div class="setting-label">NPS Survey Results</div><div class="setting-desc">Alert on new detractor responses immediately</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><div><div class="setting-label">Task Overdue Reminders</div><div class="setting-desc">Daily digest of overdue tasks at 8:00 AM</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><div><div class="setting-label">Risk Score Change</div><div class="setting-desc">Alert when health drops by more than 10 points</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><div><div class="setting-label">New Support Ticket (P1)</div><div class="setting-desc">Instant notification for critical tickets</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
           </div>
           <div class="settings-group">
-            <div class="settings-group-title">👤 Profile</div>
+            <div class="settings-group-title">Digest &amp; Reporting</div>
+            <div class="setting-row"><div><div class="setting-label">Weekly Portfolio Summary</div><div class="setting-desc">Every Monday at 8:00 AM</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><div><div class="setting-label">Monthly Executive Report</div><div class="setting-desc">Auto-send to VP CS on 1st of each month</div></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><div><div class="setting-label">Playbook Progress Digest</div><div class="setting-desc">Weekly summary of all active playbooks</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><div><div class="setting-label">Slack Notifications</div><div class="setting-desc">Push alerts to #cs-alerts channel</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><div><div class="setting-label">Browser Push Notifications</div><div class="setting-desc">Real-time alerts in browser tab</div></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:4px" onclick="showToast('Notification preferences saved','success')">Save Preferences</button>
+      </div>
+
+      <!-- Profile -->
+      <div class="tab-panel" id="settings-profile">
+        <div class="grid-2">
+          <div class="settings-group">
+            <div class="settings-group-title">Your Profile</div>
             <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" value="Avinash Singh"></div>
             <div class="form-group"><label class="form-label">Email</label><input class="form-input" value="avinash@gainpulse.io"></div>
             <div class="form-group"><label class="form-label">Role</label><input class="form-input" value="Senior Customer Success Manager"></div>
-            <button class="btn btn-primary" style="margin-top:4px" onclick="showToast('Profile saved successfully','success')">Save Changes</button>
-          </div>
-        </div>
-        <div>
-          <div class="settings-group">
-            <div class="settings-group-title">🔌 Integrations</div>
-            <div class="integration-row"><div class="int-left"><div class="int-icon">💼</div><div><div class="int-name">Salesforce CRM</div><div class="int-desc">Sync accounts, contacts, opportunities</div></div></div><span class="badge badge-green">Connected</span></div>
-            <div class="integration-row"><div class="int-left"><div class="int-icon">📧</div><div><div class="int-name">Gmail / Google Workspace</div><div class="int-desc">Log emails, calendar events</div></div></div><span class="badge badge-green">Connected</span></div>
-            <div class="integration-row"><div class="int-left"><div class="int-icon">💬</div><div><div class="int-name">Slack</div><div class="int-desc">Alerts and notifications to channels</div></div></div><span class="badge badge-green">Connected</span></div>
-            <div class="integration-row"><div class="int-left"><div class="int-icon">🎫</div><div><div class="int-name">Zendesk</div><div class="int-desc">Support tickets and CSAT data</div></div></div><span class="badge badge-yellow">Pending</span></div>
-            <div class="integration-row"><div class="int-left"><div class="int-icon">📊</div><div><div class="int-name">Mixpanel</div><div class="int-desc">Product usage and event tracking</div></div></div><span class="badge badge-gray">Not Connected</span></div>
-            <div class="integration-row"><div class="int-left"><div class="int-icon">💳</div><div><div class="int-name">Stripe</div><div class="int-desc">Billing, MRR, and payment data</div></div></div><span class="badge badge-gray">Not Connected</span></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-input" value="+91 98765 43210"></div>
+            <div class="form-group"><label class="form-label">Time Zone</label><select class="form-input"><option selected>IST (UTC+5:30)</option><option>PST (UTC-8)</option><option>EST (UTC-5)</option><option>GMT (UTC+0)</option></select></div>
+            <button class="btn btn-primary" onclick="showToast('Profile saved successfully','success')">Save Changes</button>
           </div>
           <div class="settings-group">
-            <div class="settings-group-title">🎯 Health Score Thresholds</div>
-            <div class="form-group"><label class="form-label">Healthy Threshold (green above)</label><input class="form-input" value="70" type="number"></div>
-            <div class="form-group"><label class="form-label">At-Risk Threshold (red below)</label><input class="form-input" value="40" type="number"></div>
-            <div class="form-group"><label class="form-label">Alert CSM when score drops by</label><input class="form-input" value="10" type="number"></div>
-            <button class="btn btn-primary" style="margin-top:4px" onclick="showToast('Thresholds updated','success')">Save Thresholds</button>
+            <div class="settings-group-title">Security</div>
+            <div class="form-group"><label class="form-label">Current Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+            <div class="form-group"><label class="form-label">New Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+            <div class="form-group"><label class="form-label">Confirm Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+            <div class="setting-row"><div><div class="setting-label">Two-Factor Authentication</div><div class="setting-desc">Add extra security with 2FA</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <button class="btn btn-primary" style="margin-top:10px" onclick="showToast('Password updated successfully','success')">Update Password</button>
           </div>
         </div>
       </div>
-    </div>
+
+      <!-- Integrations -->
+      <div class="tab-panel" id="settings-integrations">
+        <div class="grid-2">
+          <div class="settings-group">
+            <div class="settings-group-title">CRM &amp; Communication</div>
+            <div class="integration-row"><div class="int-left"><div class="int-icon">💼</div><div><div class="int-name">Salesforce CRM</div><div class="int-desc">Sync accounts, contacts, opportunities, activities</div></div></div><span class="badge badge-green">Connected</span></div>
+            <div class="integration-row"><div class="int-left"><div class="int-icon">📧</div><div><div class="int-name">Gmail / Google Workspace</div><div class="int-desc">Log emails and calendar events automatically</div></div></div><span class="badge badge-green">Connected</span></div>
+            <div class="integration-row"><div class="int-left"><div class="int-icon">💬</div><div><div class="int-name">Slack</div><div class="int-desc">Alerts and notifications to your CS channel</div></div></div><span class="badge badge-green">Connected</span></div>
+            <div class="integration-row"><div class="int-left"><div class="int-icon">📞</div><div><div class="int-name">Zoom</div><div class="int-desc">Automatically log meeting notes and recordings</div></div></div><span class="badge badge-yellow">Pending</span></div>
+            <div class="integration-row"><div class="int-left"><div class="int-icon">📱</div><div><div class="int-name">Microsoft Teams</div><div class="int-desc">Push alerts to your CS team channel</div></div></div><span class="badge badge-gray">Not Connected</span></div>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-title">Product &amp; Support</div>
+            <div class="integration-row"><div class="int-left"><div class="int-icon">🎫</div><div><div class="int-name">Zendesk</div><div class="int-desc">Support tickets and CSAT data sync</div></div></div><span class="badge badge-yellow">Pending</span></div>
+            <div class="integration-row"><div class="int-left"><div class="int-icon">📊</div><div><div class="int-name">Mixpanel / Amplitude</div><div class="int-desc">Product usage events and feature adoption</div></div></div><span class="badge badge-gray">Not Connected</span></div>
+            <div class="integration-row"><div class="int-left"><div class="int-icon">💳</div><div><div class="int-name">Stripe</div><div class="int-desc">Billing, MRR, subscription events</div></div></div><span class="badge badge-gray">Not Connected</span></div>
+            <div class="integration-row"><div class="int-left"><div class="int-icon">🔧</div><div><div class="int-name">Jira</div><div class="int-desc">Link feature requests and bug tickets</div></div></div><span class="badge badge-gray">Not Connected</span></div>
+            <div class="integration-row"><div class="int-left"><div class="int-icon">📉</div><div><div class="int-name">Segment (CDP)</div><div class="int-desc">Unified customer data from all sources</div></div></div><span class="badge badge-gray">Not Connected</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thresholds -->
+      <div class="tab-panel" id="settings-thresholds">
+        <div class="grid-2">
+          <div class="settings-group">
+            <div class="settings-group-title">Health Score Thresholds</div>
+            <div class="form-group"><label class="form-label">Healthy Threshold (green above)</label><input class="form-input" value="70" type="number" min="0" max="100"></div>
+            <div class="form-group"><label class="form-label">At-Risk Threshold (red below)</label><input class="form-input" value="40" type="number" min="0" max="100"></div>
+            <div class="form-group"><label class="form-label">Alert CSM when score drops by</label><input class="form-input" value="10" type="number" min="1" max="50"></div>
+            <div class="form-group"><label class="form-label">Critical Alert Threshold</label><input class="form-input" value="20" type="number"></div>
+            <button class="btn btn-primary" onclick="showToast('Health thresholds updated','success')">Save Thresholds</button>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-title">Renewal &amp; Task Thresholds</div>
+            <div class="form-group"><label class="form-label">Early Renewal Alert (days before)</label><input class="form-input" value="90" type="number"></div>
+            <div class="form-group"><label class="form-label">Urgent Renewal Alert (days before)</label><input class="form-input" value="30" type="number"></div>
+            <div class="form-group"><label class="form-label">Task Overdue Grace Period (days)</label><input class="form-input" value="1" type="number"></div>
+            <div class="form-group"><label class="form-label">NPS Alert Threshold (detractor below)</label><input class="form-input" value="6" type="number"></div>
+            <button class="btn btn-primary" onclick="showToast('Thresholds saved','success')">Save Thresholds</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team -->
+      <div class="tab-panel" id="settings-team">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Team Members</span>
+            <button class="btn btn-sm btn-primary" onclick="openModal('inviteModal')">+ Invite Member</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Accounts</th><th>Joined</th><th>Status</th></tr></thead>
+              <tbody id="teamTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Billing -->
+      <div class="tab-panel" id="settings-billing">
+        <div class="grid-2">
+          <div class="settings-group">
+            <div class="settings-group-title">Current Plan</div>
+            <div style="padding:14px;background:var(--gold-bg);border-radius:var(--r8);border:1px solid rgba(201,168,76,.3);margin-bottom:14px">
+              <div style="font-size:1rem;font-weight:800;color:var(--navy)">Enterprise Plan</div>
+              <div style="font-size:.8rem;color:var(--g600);margin-top:4px">Unlimited accounts · 5 CSM seats · All integrations</div>
+              <div style="font-size:1.3rem;font-weight:800;color:var(--gold);margin-top:8px">$499 / month</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:.8rem;color:var(--g600)">
+              <div>✅ Unlimited customer accounts</div>
+              <div>✅ 5 CSM seats included</div>
+              <div>✅ All integrations (Salesforce, Zendesk, Slack, etc.)</div>
+              <div>✅ Advanced analytics &amp; reports</div>
+              <div>✅ Custom playbooks &amp; triggers</div>
+              <div>✅ Priority support (4-hour SLA)</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="showToast('Contact sales@gainpulse.io to upgrade','info')">Upgrade Plan</button>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-title">Billing History</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>May 1, 2026</td><td>$499</td><td><span class="badge badge-green">Paid</span></td></tr>
+                  <tr><td>Apr 1, 2026</td><td>$499</td><td><span class="badge badge-green">Paid</span></td></tr>
+                  <tr><td>Mar 1, 2026</td><td>$499</td><td><span class="badge badge-green">Paid</span></td></tr>
+                  <tr><td>Feb 1, 2026</td><td>$499</td><td><span class="badge badge-green">Paid</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /settings -->
 
   </div><!-- /content -->
 </div><!-- /main -->
 
-<!-- ===== MODALS ===== -->
+<!-- ======================== MODALS ======================== -->
 
+<!-- Note Modal -->
 <div class="modal-overlay" id="noteModal">
   <div class="modal">
-    <div class="modal-title">📝 Add Note</div>
-    <div class="form-group"><label class="form-label">Note Title</label><input class="form-input" placeholder="e.g. Post-QBR Follow-up"></div>
-    <div class="form-group"><label class="form-label">Note Content</label><textarea class="form-textarea" placeholder="Write your note here…"></textarea></div>
-    <div class="form-group"><label class="form-label">Visibility</label><select class="form-input"><option>Only me</option><option>My team</option><option>All CSMs</option></select></div>
+    <div class="modal-title">📝 Add CSM Note</div>
+    <div class="form-group"><label class="form-label">Note Title</label><input class="form-input" id="note-title" placeholder="e.g. Post-QBR Follow-up Notes"></div>
+    <div class="form-group"><label class="form-label">Note Content</label><textarea class="form-textarea" id="note-content" placeholder="Key points, action items, decisions made, next steps…" style="min-height:100px"></textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">Category</label><select class="form-input" id="note-category"><option>Meeting Notes</option><option>Email Summary</option><option>Call Notes</option><option>Internal Note</option><option>Action Items</option><option>Risk Flag</option></select></div>
+      <div class="form-group"><label class="form-label">Visibility</label><select class="form-input"><option>Only me</option><option>My team</option><option>All CSMs</option></select></div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('noteModal')">Cancel</button>
       <button class="btn btn-primary" onclick="saveNote()">Save Note</button>
@@ -615,13 +983,28 @@
   </div>
 </div>
 
+<!-- Playbook Modal -->
 <div class="modal-overlay" id="playbookModal">
   <div class="modal">
     <div class="modal-title" id="playbookModalTitle">📋 Create New Playbook</div>
     <div class="form-group"><label class="form-label">Playbook Name</label><input class="form-input" id="pb-name" placeholder="e.g. At-Risk Recovery"></div>
-    <div class="form-group"><label class="form-label">Trigger Condition</label><select class="form-input" id="pb-trigger"><option>Health score drops below 40</option><option>No login in 30 days</option><option>Renewal within 90 days</option><option>NPS score below 6</option><option>Manual assignment</option></select></div>
-    <div class="form-group"><label class="form-label">Owner</label><select class="form-input" id="pb-owner"><option>Avinash Singh</option><option>Priya Mehta</option><option>James Okafor</option><option>Lena Schmidt</option></select></div>
-    <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="pb-desc" placeholder="Describe the purpose of this playbook…"></textarea></div>
+    <div class="form-group"><label class="form-label">Trigger Condition</label><select class="form-input" id="pb-trigger">
+      <option>Health score drops below 40</option>
+      <option>Health score drops below 30 (critical)</option>
+      <option>No product login in 30 days</option>
+      <option>Renewal within 90 days</option>
+      <option>Renewal within 30 days</option>
+      <option>NPS score below 6 (detractor)</option>
+      <option>License utilization below 40%</option>
+      <option>Manual assignment</option>
+      <option>New customer onboarded</option>
+      <option>Expansion opportunity detected</option>
+    </select></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">Owner</label><select class="form-input" id="pb-owner"><option>Avinash Singh</option><option>Priya Mehta</option><option>James Okafor</option><option>Lena Schmidt</option></select></div>
+      <div class="form-group"><label class="form-label">Priority</label><select class="form-input" id="pb-priority"><option>High</option><option>Medium</option><option>Low</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="pb-desc" placeholder="Describe the purpose, expected outcome, and success criteria of this playbook…"></textarea></div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('playbookModal')">Cancel</button>
       <button class="btn btn-primary" id="playbookModalSaveBtn" onclick="savePlaybook()">Create Playbook</button>
@@ -629,13 +1012,23 @@
   </div>
 </div>
 
+<!-- Survey Modal -->
 <div class="modal-overlay" id="surveyModal">
   <div class="modal">
     <div class="modal-title">📤 Send NPS Survey</div>
-    <div class="form-group"><label class="form-label">Target Segment</label><select class="form-input"><option>All Customers</option><option>Healthy (&gt;70)</option><option>At-Risk (&lt;40)</option><option>Specific Account</option></select></div>
-    <div class="form-group"><label class="form-label">Survey Type</label><select class="form-input"><option>NPS (0–10)</option><option>CSAT</option><option>Product Feedback</option></select></div>
-    <div class="form-group"><label class="form-label">Custom Message</label><textarea class="form-textarea" placeholder="Hi {name}, we'd love your feedback on GainPulse…"></textarea></div>
-    <div class="form-group"><label class="form-label">Send At</label><input class="form-input" type="datetime-local"></div>
+    <div class="form-group"><label class="form-label">Target Segment</label><select class="form-input"><option>All Customers</option><option>Healthy Accounts (&gt;70)</option><option>At-Risk Accounts (&lt;40)</option><option>Renewals in 90 Days</option><option>Specific Account</option></select></div>
+    <div class="form-group"><label class="form-label">Survey Type</label><select class="form-input"><option>NPS (0–10 scale)</option><option>CSAT (1–5 stars)</option><option>Product Feedback</option><option>Post-QBR Satisfaction</option><option>Onboarding Experience</option></select></div>
+    <div class="form-group"><label class="form-label">Subject Line</label><input class="form-input" value="How likely are you to recommend us? (2 min survey)"></div>
+    <div class="form-group"><label class="form-label">Custom Message</label><textarea class="form-textarea" placeholder="Hi {first_name}, your feedback helps us improve. We'd love to know how we're doing…">Hi {first_name},
+
+As your Customer Success Manager, I'd love to hear how you're finding our platform. This quick 2-minute survey helps us ensure you're getting the most value.
+
+Thank you for your time!
+Avinash Singh</textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">Send At</label><input class="form-input" type="datetime-local"></div>
+      <div class="form-group"><label class="form-label">Follow-up Reminder (days)</label><input class="form-input" type="number" value="7"></div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('surveyModal')">Cancel</button>
       <button class="btn btn-primary" onclick="closeSurveyModal()">🚀 Send Survey</button>
@@ -643,23 +1036,32 @@
   </div>
 </div>
 
-<!-- ACCOUNT MODAL -->
+<!-- Account Modal -->
 <div class="modal-overlay" id="accountModal">
   <div class="modal">
     <div class="modal-title" id="accountModalTitle">➕ Add New Account</div>
-    <div class="form-group"><label class="form-label">Company Name</label><input class="form-input" id="acct-name" placeholder="e.g. Acme Corp"></div>
-    <div class="form-group"><label class="form-label">Industry</label><select class="form-input" id="acct-industry">
-      <option>SaaS</option><option>FinTech</option><option>Healthcare</option><option>Manufacturing</option>
-      <option>Retail &amp; eCommerce</option><option>Data &amp; Analytics</option><option>HR Tech</option>
-      <option>Cloud Infrastructure</option><option>DevOps</option><option>Logistics</option><option>Other</option>
-    </select></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div class="form-group"><label class="form-label">ARR ($)</label><input class="form-input" id="acct-arr" type="number" placeholder="100000"></div>
+    <div class="form-group"><label class="form-label">Company Name</label><input class="form-input" id="acct-name" placeholder="e.g. Acme Corporation"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">Industry</label><select class="form-input" id="acct-industry">
+        <option>SaaS</option><option>FinTech</option><option>Healthcare</option><option>Manufacturing</option>
+        <option>Retail &amp; eCommerce</option><option>Data &amp; Analytics</option><option>HR Tech</option>
+        <option>Cloud Infrastructure</option><option>DevOps</option><option>Logistics</option>
+        <option>Media &amp; Entertainment</option><option>Telecom</option><option>Insurance</option><option>Other</option>
+      </select></div>
+      <div class="form-group"><label class="form-label">Tier</label><select class="form-input" id="acct-tier">
+        <option>Enterprise (&gt;$150K)</option><option>Mid-Market ($50–$150K)</option><option>SMB (&lt;$50K)</option>
+      </select></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">ARR ($)</label><input class="form-input" id="acct-arr" type="number" placeholder="150000"></div>
       <div class="form-group"><label class="form-label">Renewal Date</label><input class="form-input" id="acct-renewal" type="date"></div>
     </div>
-    <div class="form-group"><label class="form-label">Assigned CSM</label><select class="form-input" id="acct-csm">
-      <option>Avinash Singh</option><option>Priya Mehta</option><option>James Okafor</option><option>Lena Schmidt</option>
-    </select></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">Assigned CSM</label><select class="form-input" id="acct-csm">
+        <option>Avinash Singh</option><option>Priya Mehta</option><option>James Okafor</option><option>Lena Schmidt</option>
+      </select></div>
+      <div class="form-group"><label class="form-label">Seats</label><input class="form-input" id="acct-seats" type="number" placeholder="50"></div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('accountModal')">Cancel</button>
       <button class="btn btn-primary" onclick="saveAccount()">Save Account</button>
@@ -667,21 +1069,28 @@
   </div>
 </div>
 
-<!-- TASK MODAL -->
+<!-- Task Modal -->
 <div class="modal-overlay" id="taskModal">
   <div class="modal">
     <div class="modal-title">✅ New Task</div>
     <div class="form-group"><label class="form-label">Task Title</label><input class="form-input" id="task-title" placeholder="e.g. Schedule QBR with Acme Corp"></div>
     <div class="form-group"><label class="form-label">Account</label><select class="form-input" id="task-account"></select></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div class="form-group"><label class="form-label">Assignee</label><select class="form-input" id="task-assignee">
         <option>Avinash Singh</option><option>Priya Mehta</option><option>James Okafor</option><option>Lena Schmidt</option>
       </select></div>
       <div class="form-group"><label class="form-label">Due Date</label><input class="form-input" id="task-due" type="date"></div>
     </div>
-    <div class="form-group"><label class="form-label">Priority</label><select class="form-input" id="task-priority">
-      <option value="high">High</option><option value="med" selected>Medium</option><option value="low">Low</option>
-    </select></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">Priority</label><select class="form-input" id="task-priority">
+        <option value="high">🔴 High</option><option value="med" selected>🟡 Medium</option><option value="low">🟢 Low</option>
+      </select></div>
+      <div class="form-group"><label class="form-label">Category</label><select class="form-input" id="task-category">
+        <option>QBR / EBR</option><option>Renewal</option><option>At-Risk</option><option>Onboarding</option>
+        <option>Upsell</option><option>Follow-up</option><option>Support</option><option>Other</option>
+      </select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Notes (optional)</label><textarea class="form-textarea" id="task-notes" placeholder="Additional context or instructions…" style="min-height:60px"></textarea></div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('taskModal')">Cancel</button>
       <button class="btn btn-primary" onclick="saveTask()">Create Task</button>
@@ -689,29 +1098,36 @@
   </div>
 </div>
 
-<!-- TASK DETAIL MODAL -->
+<!-- Task Detail Modal -->
 <div class="modal-overlay" id="taskDetailModal">
   <div class="modal">
     <div class="modal-title">📋 Task Details</div>
     <div id="taskDetailContent"></div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('taskDetailModal')">Close</button>
-      <button class="btn btn-danger btn-sm" id="taskDetailDeleteBtn">Delete</button>
-      <button class="btn btn-primary" id="taskDetailDoneBtn">Mark Complete</button>
+      <button class="btn btn-danger btn-sm" id="taskDetailDeleteBtn">🗑 Delete</button>
+      <button class="btn btn-primary" id="taskDetailDoneBtn">✅ Mark Complete</button>
     </div>
   </div>
 </div>
 
-<!-- LOG ACTIVITY MODAL -->
+<!-- Log Activity Modal -->
 <div class="modal-overlay" id="logActivityModal">
   <div class="modal">
     <div class="modal-title">📞 Log Activity</div>
     <div class="form-group"><label class="form-label">Activity Type</label><select class="form-input" id="activity-type">
-      <option>📞 Call</option><option>📧 Email</option><option>🤝 Meeting</option><option>📝 Note</option>
+      <option>📞 Call</option><option>📧 Email</option><option>🤝 Meeting / QBR</option>
+      <option>📝 Internal Note</option><option>🎥 Video Call</option><option>📄 Document Shared</option>
     </select></div>
-    <div class="form-group"><label class="form-label">Subject</label><input class="form-input" id="activity-subject" placeholder="e.g. Quarterly check-in call"></div>
-    <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" id="activity-notes" placeholder="Key points, action items, next steps…"></textarea></div>
-    <div class="form-group"><label class="form-label">Date</label><input class="form-input" id="activity-date" type="date"></div>
+    <div class="form-group"><label class="form-label">Subject</label><input class="form-input" id="activity-subject" placeholder="e.g. Quarterly Business Review — Q2 2026"></div>
+    <div class="form-group"><label class="form-label">Outcome / Key Points</label><textarea class="form-textarea" id="activity-notes" placeholder="Key discussion points, decisions made, blockers identified, next steps agreed…"></textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">Date</label><input class="form-input" id="activity-date" type="date"></div>
+      <div class="form-group"><label class="form-label">Duration</label><select class="form-input" id="activity-duration">
+        <option>15 minutes</option><option>30 minutes</option><option selected>1 hour</option><option>2 hours</option>
+      </select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Follow-up Task (optional)</label><input class="form-input" id="activity-followup" placeholder="e.g. Send follow-up email with action items"></div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('logActivityModal')">Cancel</button>
       <button class="btn btn-primary" onclick="saveActivity()">Log Activity</button>
@@ -719,72 +1135,182 @@
   </div>
 </div>
 
-<!-- REPORT DETAIL MODAL -->
+<!-- Report Detail Modal -->
 <div class="modal-overlay" id="reportDetailModal">
-  <div class="modal" style="width:560px;max-height:80vh;overflow-y:auto">
+  <div class="modal" style="width:600px;max-height:85vh;overflow-y:auto">
     <div class="modal-title" id="reportDetailTitle">Report</div>
     <div id="reportDetailContent"></div>
-    <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal('reportDetailModal')">Close</button></div>
+    <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal('reportDetailModal')">Close</button><button class="btn btn-primary" onclick="showToast('Report exported','success')">📥 Export</button></div>
   </div>
 </div>
 
-<!-- HELP MODAL -->
+<!-- Help Modal -->
 <div class="modal-overlay" id="helpModal">
-  <div class="modal" style="width:520px">
+  <div class="modal" style="width:560px">
     <div class="modal-title">❓ GainPulse Help</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
-      <div style="padding:14px;background:var(--gray-bg);border-radius:8px">
-        <div style="font-size:.88rem;font-weight:600;color:var(--navy);margin-bottom:6px">🏠 Dashboard</div>
-        <div style="font-size:.75rem;color:var(--gray-600)">Portfolio KPIs, health distribution, activity feed and upcoming tasks at a glance.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px">
+      <div style="padding:12px;background:var(--g50);border-radius:var(--r8);border:1px solid var(--g100)">
+        <div style="font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:5px">🏠 Dashboard</div>
+        <div style="font-size:.72rem;color:var(--g600);line-height:1.5">Portfolio KPIs, health distribution, renewal pipeline, activity feed, and CSM stats at a glance.</div>
       </div>
-      <div style="padding:14px;background:var(--gray-bg);border-radius:8px">
-        <div style="font-size:.88rem;font-weight:600;color:var(--navy);margin-bottom:6px">👥 Customers</div>
-        <div style="font-size:.75rem;color:var(--gray-600)">Search, filter, and manage all accounts. Click any row to open the full account detail view.</div>
+      <div style="padding:12px;background:var(--g50);border-radius:var(--r8);border:1px solid var(--g100)">
+        <div style="font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:5px">👥 Customers</div>
+        <div style="font-size:.72rem;color:var(--g600);line-height:1.5">Search, filter, and manage all accounts. Click any row to open the full account detail page with 7 tabs.</div>
       </div>
-      <div style="padding:14px;background:var(--gray-bg);border-radius:8px">
-        <div style="font-size:.88rem;font-weight:600;color:var(--navy);margin-bottom:6px">❤️ Health Scoring</div>
-        <div style="font-size:.75rem;color:var(--gray-600)">Adjust score weights for each metric. Changes apply to all health calculations across the platform.</div>
+      <div style="padding:12px;background:var(--g50);border-radius:var(--r8);border:1px solid var(--g100)">
+        <div style="font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:5px">❤️ Health Scoring</div>
+        <div style="font-size:.72rem;color:var(--g600);line-height:1.5">Adjust metric weights with sliders. The weighted score drives all health badges and risk alerts across the platform.</div>
       </div>
-      <div style="padding:14px;background:var(--gray-bg);border-radius:8px">
-        <div style="font-size:.88rem;font-weight:600;color:var(--navy);margin-bottom:6px">📋 Playbooks</div>
-        <div style="font-size:.75rem;color:var(--gray-600)">Automated CSM workflows triggered by account events. Click a playbook to expand steps.</div>
+      <div style="padding:12px;background:var(--g50);border-radius:var(--r8);border:1px solid var(--g100)">
+        <div style="font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:5px">📋 Playbooks</div>
+        <div style="font-size:.72rem;color:var(--g600);line-height:1.5">Automated CSM workflows triggered by account signals. Click any playbook to expand steps and mark them done.</div>
       </div>
-      <div style="padding:14px;background:var(--gray-bg);border-radius:8px">
-        <div style="font-size:.88rem;font-weight:600;color:var(--navy);margin-bottom:6px">✅ Tasks</div>
-        <div style="font-size:.75rem;color:var(--gray-600)">All open tasks grouped by urgency. Check the box to mark complete, or click Details to view full info.</div>
+      <div style="padding:12px;background:var(--g50);border-radius:var(--r8);border:1px solid var(--g100)">
+        <div style="font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:5px">📊 NPS &amp; Surveys</div>
+        <div style="font-size:.72rem;color:var(--g600);line-height:1.5">View NPS trends, send surveys to segments or individual accounts, and analyze verbatim feedback by category.</div>
       </div>
-      <div style="padding:14px;background:var(--gray-bg);border-radius:8px">
-        <div style="font-size:.88rem;font-weight:600;color:var(--navy);margin-bottom:6px">🔍 Global Search</div>
-        <div style="font-size:.75rem;color:var(--gray-600)">Type any account name in the search bar to navigate directly to that account's detail page.</div>
+      <div style="padding:12px;background:var(--g50);border-radius:var(--r8);border:1px solid var(--g100)">
+        <div style="font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:5px">✅ Tasks &amp; Alerts</div>
+        <div style="font-size:.72rem;color:var(--g600);line-height:1.5">All CSM tasks grouped by urgency. Filter by assignee or priority. Check the box to complete or click Details for full info.</div>
       </div>
     </div>
-    <div style="padding:12px;background:#fef3c7;border-radius:8px;font-size:.78rem;color:#92400e">
-      💡 <strong>Tip:</strong> Use the global search bar at the top to instantly jump to any account by name.
+    <div style="padding:11px;background:#fef9ec;border-radius:var(--r8);border:1px solid rgba(201,168,76,.3);font-size:.76rem;color:#92400e">
+      💡 <strong>Tip:</strong> Use the global search bar (or press <strong>⌘K</strong>) to instantly jump to any account by name. Press <strong>?</strong> for keyboard shortcuts.
     </div>
     <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal('helpModal')">Got it</button></div>
+  </div>
+</div>
+
+<!-- Keyboard Shortcuts Modal -->
+<div class="modal-overlay" id="shortcutsModal">
+  <div class="modal" style="width:480px">
+    <div class="modal-title">⌨️ Keyboard Shortcuts</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--g100)"><span style="font-size:.8rem;color:var(--g700)">Open search</span><span style="font-size:.76rem;font-weight:600;background:var(--g100);padding:2px 7px;border-radius:4px">⌘K</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--g100)"><span style="font-size:.8rem;color:var(--g700)">Go to Dashboard</span><span style="font-size:.76rem;font-weight:600;background:var(--g100);padding:2px 7px;border-radius:4px">G then D</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--g100)"><span style="font-size:.8rem;color:var(--g700)">Go to Customers</span><span style="font-size:.76rem;font-weight:600;background:var(--g100);padding:2px 7px;border-radius:4px">G then C</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--g100)"><span style="font-size:.8rem;color:var(--g700)">Go to Tasks</span><span style="font-size:.76rem;font-weight:600;background:var(--g100);padding:2px 7px;border-radius:4px">G then T</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--g100)"><span style="font-size:.8rem;color:var(--g700)">New Account</span><span style="font-size:.76rem;font-weight:600;background:var(--g100);padding:2px 7px;border-radius:4px">⌘N</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--g100)"><span style="font-size:.8rem;color:var(--g700)">New Task</span><span style="font-size:.76rem;font-weight:600;background:var(--g100);padding:2px 7px;border-radius:4px">⌘T</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--g100)"><span style="font-size:.8rem;color:var(--g700)">Open Notifications</span><span style="font-size:.76rem;font-weight:600;background:var(--g100);padding:2px 7px;border-radius:4px">⌘B</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0"><span style="font-size:.8rem;color:var(--g700)">Open Help</span><span style="font-size:.76rem;font-weight:600;background:var(--g100);padding:2px 7px;border-radius:4px">?</span></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal('shortcutsModal')">Close</button></div>
+  </div>
+</div>
+
+<!-- Export Modal -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal">
+    <div class="modal-title">📥 Export Data</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div style="padding:14px;border:1px solid var(--g200);border-radius:var(--r8);cursor:pointer;transition:all var(--tr)" onclick="showToast('Customers CSV exported','success');closeModal('exportModal')" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--g200)'">
+        <div style="font-size:.86rem;font-weight:600;color:var(--navy)">👥 Customer List</div>
+        <div style="font-size:.72rem;color:var(--g400);margin-top:3px">All accounts with health scores, ARR, CSM, and renewal dates</div>
+      </div>
+      <div style="padding:14px;border:1px solid var(--g200);border-radius:var(--r8);cursor:pointer;transition:all var(--tr)" onclick="showToast('Tasks CSV exported','success');closeModal('exportModal')" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--g200)'">
+        <div style="font-size:.86rem;font-weight:600;color:var(--navy)">✅ Task List</div>
+        <div style="font-size:.72rem;color:var(--g400);margin-top:3px">All open and completed tasks with assignees and due dates</div>
+      </div>
+      <div style="padding:14px;border:1px solid var(--g200);border-radius:var(--r8);cursor:pointer;transition:all var(--tr)" onclick="showToast('NPS data exported','success');closeModal('exportModal')" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--g200)'">
+        <div style="font-size:.86rem;font-weight:600;color:var(--navy)">📊 NPS Responses</div>
+        <div style="font-size:.72rem;color:var(--g400);margin-top:3px">All survey responses with verbatim feedback and scores</div>
+      </div>
+      <div style="padding:14px;border:1px solid var(--g200);border-radius:var(--r8);cursor:pointer;transition:all var(--tr)" onclick="showToast('Health report exported','success');closeModal('exportModal')" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--g200)'">
+        <div style="font-size:.86rem;font-weight:600;color:var(--navy)">❤️ Health Score Report</div>
+        <div style="font-size:.72rem;color:var(--g400);margin-top:3px">All metric scores and trend data by account</div>
+      </div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal('exportModal')">Cancel</button></div>
+  </div>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal">
+    <div class="modal-title">➕ Add Contact</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label class="form-label">First Name</label><input class="form-input" placeholder="Sarah"></div>
+      <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" placeholder="Chen"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Job Title</label><input class="form-input" placeholder="VP of Operations"></div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="sarah.chen@company.com"></div>
+    <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" placeholder="+1 555-0123"></div>
+    <div class="form-group"><label class="form-label">Role / Type</label><select class="form-input"><option>Champion</option><option>Economic Buyer</option><option>Executive Sponsor</option><option>IT Admin</option><option>End User</option><option>Detractor</option></select></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('contactModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveContact()">Add Contact</button>
+    </div>
+  </div>
+</div>
+
+<!-- Schedule Report Modal -->
+<div class="modal-overlay" id="scheduleReportModal">
+  <div class="modal">
+    <div class="modal-title">📅 Schedule Report</div>
+    <div class="form-group"><label class="form-label">Report Type</label><select class="form-input"><option>Portfolio Summary</option><option>Churn Risk Report</option><option>NRR Analysis</option><option>CSM Performance</option><option>Product Adoption</option></select></div>
+    <div class="form-group"><label class="form-label">Frequency</label><select class="form-input"><option>Weekly (Monday)</option><option>Bi-weekly</option><option>Monthly (1st)</option><option>Quarterly</option></select></div>
+    <div class="form-group"><label class="form-label">Recipients</label><input class="form-input" placeholder="avinash@gainpulse.io, vp-cs@company.com"></div>
+    <div class="form-group"><label class="form-label">Format</label><select class="form-input"><option>PDF Report</option><option>CSV Data</option><option>Email Summary</option></select></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('scheduleReportModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('scheduleReportModal');showToast('Report scheduled successfully','success')">Schedule</button>
+    </div>
+  </div>
+</div>
+
+<!-- Invite Modal -->
+<div class="modal-overlay" id="inviteModal">
+  <div class="modal">
+    <div class="modal-title">➕ Invite Team Member</div>
+    <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="colleague@company.com"></div>
+    <div class="form-group"><label class="form-label">Role</label><select class="form-input"><option>Customer Success Manager</option><option>Team Lead</option><option>VP Customer Success</option><option>Read-Only Viewer</option></select></div>
+    <div class="form-group"><label class="form-label">Message (optional)</label><textarea class="form-textarea" placeholder="Hi! I'm inviting you to GainPulse to collaborate on our customer success team…"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('inviteModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('inviteModal');showToast('Invitation sent!','success')">Send Invite</button>
+    </div>
+  </div>
+</div>
+
+<!-- NPS Response Detail Modal -->
+<div class="modal-overlay" id="npsDetailModal">
+  <div class="modal">
+    <div class="modal-title" id="npsDetailTitle">NPS Response Details</div>
+    <div id="npsDetailContent"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('npsDetailModal')">Close</button>
+      <button class="btn btn-primary" onclick="closeModal('npsDetailModal');openLogActivityModal()">📞 Log Follow-up</button>
+    </div>
   </div>
 </div>
 
 <!-- NOTIFICATION PANEL -->
 <div id="notifPanel" class="dropdown-panel">
   <div class="dropdown-panel-header">
-    <span style="font-weight:700;font-size:.9rem;color:var(--navy)">Notifications</span>
-    <span style="font-size:.72rem;color:var(--gold);cursor:pointer" onclick="markAllRead()">Mark all read</span>
+    <span style="font-weight:700;font-size:.88rem;color:var(--navy)">Notifications</span>
+    <span style="font-size:.7rem;color:var(--gold);cursor:pointer;font-weight:600" onclick="markAllRead()">Mark all read</span>
   </div>
-  <div id="notifList" style="max-height:360px;overflow-y:auto"></div>
+  <div id="notifList" style="max-height:380px;overflow-y:auto"></div>
+  <div style="padding:10px 18px;border-top:1px solid var(--g100)">
+    <a href="#" style="font-size:.74rem;color:var(--gold);font-weight:600" onclick="event.preventDefault();closeNotifPanel();navigateTo('tasks')">View all tasks →</a>
+  </div>
 </div>
 
 <!-- USER MENU -->
 <div id="userMenu" class="dropdown-panel" style="width:220px">
-  <div style="padding:16px;border-bottom:1px solid var(--gray-100)">
-    <div style="font-weight:700;font-size:.88rem;color:var(--navy)">Avinash Singh</div>
-    <div style="font-size:.72rem;color:var(--gray-400)">Sr. Customer Success Manager</div>
+  <div style="padding:14px 18px 10px;border-bottom:1px solid var(--g100)">
+    <div style="font-weight:700;font-size:.86rem;color:var(--navy)">Avinash Singh</div>
+    <div style="font-size:.7rem;color:var(--g400);margin-top:2px">Sr. Customer Success Manager</div>
+    <div style="font-size:.7rem;color:var(--gold);margin-top:2px">avinash@gainpulse.io</div>
   </div>
-  <div style="padding:8px 0">
+  <div style="padding:6px 0">
     <div class="user-menu-item" onclick="navigateTo('settings');closeUserMenu()">⚙️ Settings</div>
+    <div class="user-menu-item" onclick="navigateTo('reports');closeUserMenu()">📈 My Reports</div>
     <div class="user-menu-item" onclick="openModal('helpModal');closeUserMenu()">❓ Help &amp; Support</div>
-    <div style="height:1px;background:var(--gray-100);margin:4px 0"></div>
-    <div class="user-menu-item" style="color:var(--red)" onclick="showToast('Sign out not implemented in demo','info')">🚪 Sign Out</div>
+    <div class="user-menu-item" onclick="openModal('shortcutsModal');closeUserMenu()">⌨️ Keyboard Shortcuts</div>
+    <div style="height:1px;background:var(--g100);margin:4px 0"></div>
+    <div class="user-menu-item" style="color:var(--red)" onclick="showToast('Sign out disabled in demo','info')">🚪 Sign Out</div>
   </div>
 </div>
 
