@@ -83,7 +83,7 @@ const npsResponses = [
 ];
 
 const playbooksData = [
-  {id:1,name:'At-Risk Recovery Playbook',icon:'🚨',trigger:'Health score < 40',accounts:8,completion:34,modified:'Apr 20, 2026',status:'Active',steps:[
+  {id:1,name:'At-Risk Recovery Playbook',icon:'<i class="bi bi-exclamation-triangle-fill"></i>',trigger:'Health score < 40',accounts:8,completion:34,modified:'Apr 20, 2026',status:'Active',steps:[
     {text:'Send immediate health score alert to CSM',owner:'System',done:true},
     {text:'Schedule executive check-in call within 48h',owner:'CSM',done:true},
     {text:'Review top 3 product usage gaps',owner:'CSM',done:false},
@@ -91,7 +91,7 @@ const playbooksData = [
     {text:'Send personalized recovery email to stakeholders',owner:'CSM',done:false},
     {text:'Escalate to VP CS if no progress in 2 weeks',owner:'VP CS',done:false}
   ]},
-  {id:2,name:'New Customer Onboarding',icon:'🚀',trigger:'Contract signed',accounts:5,completion:72,modified:'Apr 18, 2026',status:'Active',steps:[
+  {id:2,name:'New Customer Onboarding',icon:'<i class="bi bi-rocket-takeoff"></i>',trigger:'Contract signed',accounts:5,completion:72,modified:'Apr 18, 2026',status:'Active',steps:[
     {text:'Send welcome email with access credentials',owner:'System',done:true},
     {text:'Schedule kickoff call within 48 hours',owner:'CSM',done:true},
     {text:'Complete technical integration setup',owner:'Solutions Eng',done:true},
@@ -99,21 +99,21 @@ const playbooksData = [
     {text:'Complete 30-day check-in and health baseline',owner:'CSM',done:false},
     {text:'Introduce to Customer Community',owner:'CSM',done:false}
   ]},
-  {id:3,name:'Expansion Opportunity',icon:'📈',trigger:'Health > 85 & utilization > 80%',accounts:12,completion:58,modified:'Apr 15, 2026',status:'Active',steps:[
+  {id:3,name:'Expansion Opportunity',icon:'<i class="bi bi-graph-up-arrow"></i>',trigger:'Health > 85 & utilization > 80%',accounts:12,completion:58,modified:'Apr 15, 2026',status:'Active',steps:[
     {text:'Identify expansion use cases from product data',owner:'CSM',done:true},
     {text:'Prepare ROI analysis for current plan',owner:'CSM',done:true},
     {text:'Schedule upsell discovery call with champion',owner:'CSM',done:false},
     {text:'Send expansion proposal to economic buyer',owner:'CSM',done:false},
     {text:'Loop in Account Executive for commercial discussion',owner:'AE',done:false}
   ]},
-  {id:4,name:'Executive Business Review (EBR)',icon:'🤝',trigger:'Quarterly — Accounts > $100K ARR',accounts:22,completion:45,modified:'Apr 10, 2026',status:'Active',steps:[
+  {id:4,name:'Executive Business Review (EBR)',icon:'<i class="bi bi-handshake"></i>',trigger:'Quarterly — Accounts > $100K ARR',accounts:22,completion:45,modified:'Apr 10, 2026',status:'Active',steps:[
     {text:'Pull YTD health and usage metrics',owner:'CSM',done:true},
     {text:'Prepare EBR deck with business outcomes',owner:'CSM',done:false},
     {text:'Confirm exec attendees from customer side',owner:'CSM',done:false},
     {text:'Conduct EBR session (60 min)',owner:'CSM + VP CS',done:false},
     {text:'Send follow-up summary and next steps',owner:'CSM',done:false}
   ]},
-  {id:5,name:'Churn Prevention — 90 Days Out',icon:'⏰',trigger:'Renewal in 90 days & health < 65',accounts:7,completion:28,modified:'Apr 8, 2026',status:'Active',steps:[
+  {id:5,name:'Churn Prevention — 90 Days Out',icon:'<i class="bi bi-clock-history"></i>',trigger:'Renewal in 90 days & health < 65',accounts:7,completion:28,modified:'Apr 8, 2026',status:'Active',steps:[
     {text:'Alert CSM and AE of renewal risk',owner:'System',done:true},
     {text:'Conduct renewal readiness assessment',owner:'CSM',done:false},
     {text:'Identify and resolve top product gaps',owner:'CSM + Product',done:false},
@@ -121,21 +121,21 @@ const playbooksData = [
     {text:'Negotiate renewal terms with AE',owner:'AE',done:false},
     {text:'Close renewal and update account status',owner:'AE',done:false}
   ]},
-  {id:6,name:'Upsell to Enterprise',icon:'💼',trigger:'Mid-market health > 80',accounts:4,completion:20,modified:'Apr 5, 2026',status:'Active',steps:[
+  {id:6,name:'Upsell to Enterprise',icon:'<i class="bi bi-briefcase"></i>',trigger:'Mid-market health > 80',accounts:4,completion:20,modified:'Apr 5, 2026',status:'Active',steps:[
     {text:'Flag account for enterprise qualification',owner:'CSM',done:true},
     {text:'Brief AE on expansion opportunity',owner:'CSM',done:false},
     {text:'Conduct enterprise needs analysis call',owner:'AE + CSM',done:false},
     {text:'Present enterprise tier benefits',owner:'AE',done:false},
     {text:'Process upgrade and migrate data',owner:'Solutions Eng',done:false}
   ]},
-  {id:7,name:'Low Engagement Re-activation',icon:'💤',trigger:'No login in 21+ days',accounts:11,completion:41,modified:'Apr 2, 2026',status:'Active',steps:[
+  {id:7,name:'Low Engagement Re-activation',icon:'<i class="bi bi-person-dash"></i>',trigger:'No login in 21+ days',accounts:11,completion:41,modified:'Apr 2, 2026',status:'Active',steps:[
     {text:'Auto-send re-engagement email via system',owner:'System',done:true},
     {text:'CSM places personal call or sends video message',owner:'CSM',done:false},
     {text:'Identify barriers to product adoption',owner:'CSM',done:false},
     {text:'Schedule personalized training session',owner:'CSM',done:false},
     {text:'Monitor login activity for 2 weeks',owner:'System',done:false}
   ]},
-  {id:8,name:'Renewal Kickoff',icon:'🔄',trigger:'Renewal in 30 days',accounts:15,completion:63,modified:'Mar 28, 2026',status:'Active',steps:[
+  {id:8,name:'Renewal Kickoff',icon:'<i class="bi bi-arrow-repeat"></i>',trigger:'Renewal in 30 days',accounts:15,completion:63,modified:'Mar 28, 2026',status:'Active',steps:[
     {text:'Confirm renewal date and key contacts',owner:'CSM',done:true},
     {text:'Send renewal quote to economic buyer',owner:'AE',done:true},
     {text:'Schedule renewal call to address questions',owner:'CSM + AE',done:false},
@@ -152,11 +152,11 @@ const csmLeaderboard = [
 ];
 
 const notifications = [
-  {id:1,type:'alert',icon:'⚠️',text:'Acme Corp health score dropped to 42',time:'2 hours ago',read:false,accountId:1},
-  {id:2,type:'alert',icon:'🔄',text:'SwiftOps renewal is in 12 days — no proposal sent',time:'3 hours ago',read:false,accountId:8},
-  {id:3,type:'task',icon:'✅',text:'12 tasks are overdue in your portfolio',time:'Today, 9:00 AM',read:false,accountId:null},
-  {id:4,type:'nps',icon:'📊',text:'New NPS response from Derek Mason at NovaBridge (score: 2)',time:'Yesterday',read:false,accountId:4},
-  {id:5,type:'info',icon:'✅',text:'QBR completed with DataSync Pro — score improved to 91',time:'Yesterday',read:true,accountId:3}
+  {id:1,type:'alert',icon:'<i class="bi bi-exclamation-triangle-fill" style="color:var(--red)"></i>',text:'Acme Corp health score dropped to 42',time:'2 hours ago',read:false,accountId:1},
+  {id:2,type:'alert',icon:'<i class="bi bi-arrow-repeat" style="color:#d97706"></i>',text:'SwiftOps renewal is in 12 days — no proposal sent',time:'3 hours ago',read:false,accountId:8},
+  {id:3,type:'task',icon:'<i class="bi bi-check-circle-fill" style="color:var(--green)"></i>',text:'12 tasks are overdue in your portfolio',time:'Today, 9:00 AM',read:false,accountId:null},
+  {id:4,type:'nps',icon:'<i class="bi bi-bar-chart-fill" style="color:var(--blue)"></i>',text:'New NPS response from Derek Mason at NovaBridge (score: 2)',time:'Yesterday',read:false,accountId:4},
+  {id:5,type:'info',icon:'<i class="bi bi-check-circle-fill" style="color:var(--green)"></i>',text:'QBR completed with DataSync Pro — score improved to 91',time:'Yesterday',read:true,accountId:3}
 ];
 
 // ============================================================
@@ -180,9 +180,9 @@ document.querySelectorAll('.nav-item').forEach(item=>{
 // HEALTH BADGE
 // ============================================================
 function healthBadge(score){
-  if(score>=70) return `<span class="badge badge-green">🟢 ${score}%</span>`;
-  if(score>=40) return `<span class="badge badge-yellow">🟡 ${score}%</span>`;
-  return `<span class="badge badge-red">🔴 ${score}%</span>`;
+  if(score>=70) return `<span class="badge badge-green">${score}%</span>`;
+  if(score>=40) return `<span class="badge badge-yellow">${score}%</span>`;
+  return `<span class="badge badge-red">${score}%</span>`;
 }
 function healthColor(score){
   if(score>=70) return 'var(--green)';
@@ -205,14 +205,14 @@ function renderCustomers(){
   tbody.innerHTML = filtered.map(c=>`
     <tr class="clickable" onclick="openCustomer(${c.id})">
       <td><div style="display:flex;align-items:center;gap:8px">
-        <div style="width:28px;height:28px;border-radius:6px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;flex-shrink:0">${c.logo}</div>
+        <div style="width:28px;height:28px;border-radius:6px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;flex-shrink:0">${c.logo}</div>
         <span style="font-weight:600">${c.name}</span>
       </div></td>
-      <td><span style="font-size:.78rem;color:var(--gray-400)">${c.industry}</span></td>
+      <td><span style="font-size:.78rem;color:var(--g400)">${c.industry}</span></td>
       <td><span style="font-weight:600">$${(c.arr/1000).toFixed(0)}K</span></td>
       <td>${healthBadge(c.health)}</td>
       <td><span style="font-size:.78rem">${c.csm}</span></td>
-      <td><span style="font-size:.78rem;color:var(--gray-400)">${c.lastActivity}</span></td>
+      <td><span style="font-size:.78rem;color:var(--g400)">${c.lastActivity}</span></td>
       <td><span style="font-size:.78rem">${c.renewal}</span></td>
       <td><div style="display:flex;gap:6px">
         <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation();openCustomer(${c.id})">View</button>
@@ -252,8 +252,8 @@ function openCustomer(id){
     </div>
     <div class="detail-header-actions">
       ${healthBadge(c.health)}
-      <button class="btn btn-sm btn-secondary" onclick="navigateTo('tasks')">📋 Tasks</button>
-      <button class="btn btn-sm btn-primary" onclick="openLogActivityModal(${c.id})">📞 Log Activity</button>
+      <button class="btn btn-sm btn-secondary" onclick="navigateTo('tasks')">Tasks</button>
+      <button class="btn btn-sm btn-primary" onclick="openLogActivityModal(${c.id})">Log Activity</button>
     </div>`;
 
   const metrics = [
@@ -278,17 +278,17 @@ function openCustomer(id){
       ${[{name:'Sarah Chen',role:'VP of Operations',email:'sarah.chen@'+c.name.toLowerCase().replace(/\s/g,'')+'.com'},
          {name:'Michael Torres',role:'IT Director',email:'m.torres@'+c.name.toLowerCase().replace(/\s/g,'')+'.com'},
          {name:'Linda Park',role:'Champion / Manager',email:'linda.park@'+c.name.toLowerCase().replace(/\s/g,'')+'.com'}
-      ].map(ct=>`<div style="display:flex;align-items:center;gap:10px;padding:8px;background:var(--gray-bg);border-radius:8px">
-        <div style="width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700">${ct.name.split(' ').map(n=>n[0]).join('')}</div>
-        <div><div style="font-size:.82rem;font-weight:600">${ct.name}</div><div style="font-size:.72rem;color:var(--gray-400)">${ct.role}</div><div style="font-size:.7rem;color:var(--gold)">${ct.email}</div></div>
+      ].map(ct=>`<div style="display:flex;align-items:center;gap:10px;padding:8px;background:var(--g50);border-radius:8px">
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700">${ct.name.split(' ').map(n=>n[0]).join('')}</div>
+        <div><div style="font-size:.82rem;font-weight:600">${ct.name}</div><div style="font-size:.72rem;color:var(--g400)">${ct.role}</div><div style="font-size:.7rem;color:var(--navy)">${ct.email}</div></div>
       </div>`).join('')}
     </div>`;
 
   document.getElementById('detailSubscription').innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       ${[['Plan','Enterprise Plus'],['Start Date','Jan 1, 2025'],['Renewal Date',c.renewal],['Seats','50 / 62 used'],['ARR','$'+c.arr.toLocaleString()],['Utilization',c.metrics.licenseUtil+'%']].map(([l,v])=>`
-        <div style="padding:10px;background:var(--gray-bg);border-radius:8px">
-          <div style="font-size:.68rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px">${l}</div>
+        <div style="padding:10px;background:var(--g50);border-radius:8px">
+          <div style="font-size:.68rem;color:var(--g400);text-transform:uppercase;letter-spacing:.5px">${l}</div>
           <div style="font-size:.84rem;font-weight:600;margin-top:3px">${v}</div>
         </div>`).join('')}
     </div>`;
@@ -320,7 +320,7 @@ function openCustomer(id){
   </div>`).join('');
 
   document.getElementById('detailPlaybooks').innerHTML = playbooksData.slice(0,3).map(p=>`
-    <div style="border:1px solid var(--gray-200);border-radius:8px;padding:14px;margin-bottom:10px">
+    <div style="border:1px solid var(--g200);border-radius:8px;padding:14px;margin-bottom:10px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
         <div style="display:flex;align-items:center;gap:8px">
           <span style="font-size:1.1rem">${p.icon}</span>
@@ -328,9 +328,9 @@ function openCustomer(id){
         </div>
         <span class="badge ${p.completion>60?'badge-green':'badge-yellow'}">${p.completion}% complete</span>
       </div>
-      ${p.steps.slice(0,4).map((s,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--gray-100)">
-        <div style="width:16px;height:16px;border-radius:4px;${s.done?'background:var(--gold)':'border:2px solid var(--gray-200)'}"></div>
-        <span style="font-size:.78rem;${s.done?'text-decoration:line-through;color:var(--gray-400)':'color:var(--gray-800)'}">${s.text}</span>
+      ${p.steps.slice(0,4).map((s,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--g100)">
+        <div style="width:16px;height:16px;border-radius:4px;${s.done?'background:var(--navy)':'border:2px solid var(--g200)'}"></div>
+        <span style="font-size:.78rem;${s.done?'text-decoration:line-through;color:var(--g400)':'color:var(--g800)'}">${s.text}</span>
       </div>`).join('')}
     </div>`).join('');
 
@@ -339,15 +339,15 @@ function openCustomer(id){
     <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
       <div style="text-align:center">
         <div style="font-size:2.5rem;font-weight:800;color:${c.npsAccount>=50?'var(--green)':c.npsAccount>=20?'var(--yellow)':'var(--red)'}">${c.npsAccount}</div>
-        <div style="font-size:.72rem;color:var(--gray-400)">NPS Score</div>
+        <div style="font-size:.72rem;color:var(--g400)">NPS Score</div>
       </div>
       <div style="flex:1">
         <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:.75rem;color:var(--green)">Promoters</span><span style="font-size:.75rem;font-weight:600">${bd.promoters}%</span></div>
-        <div style="height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden;margin-bottom:8px"><div style="width:${bd.promoters}%;height:100%;background:var(--green);border-radius:3px"></div></div>
+        <div style="height:6px;background:var(--g100);border-radius:3px;overflow:hidden;margin-bottom:8px"><div style="width:${bd.promoters}%;height:100%;background:var(--green);border-radius:3px"></div></div>
         <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:.75rem;color:var(--yellow)">Passives</span><span style="font-size:.75rem;font-weight:600">${bd.passives}%</span></div>
-        <div style="height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden;margin-bottom:8px"><div style="width:${bd.passives}%;height:100%;background:var(--yellow);border-radius:3px"></div></div>
+        <div style="height:6px;background:var(--g100);border-radius:3px;overflow:hidden;margin-bottom:8px"><div style="width:${bd.passives}%;height:100%;background:var(--yellow);border-radius:3px"></div></div>
         <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:.75rem;color:var(--red)">Detractors</span><span style="font-size:.75rem;font-weight:600">${bd.detractors}%</span></div>
-        <div style="height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden"><div style="width:${bd.detractors}%;height:100%;background:var(--red);border-radius:3px"></div></div>
+        <div style="height:6px;background:var(--g100);border-radius:3px;overflow:hidden"><div style="width:${bd.detractors}%;height:100%;background:var(--red);border-radius:3px"></div></div>
       </div>
     </div>`;
 
@@ -356,20 +356,20 @@ function openCustomer(id){
   const npsBase = c.npsAccount;
   detailNpsChartInst = new Chart(nctx,{type:'line',data:{
     labels:['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'],
-    datasets:[{data:[npsBase-19,npsBase-12,npsBase-8,npsBase-11,npsBase-5,npsBase],borderColor:'var(--gold)',backgroundColor:'rgba(201,168,76,.15)',borderWidth:2,fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'var(--gold)'}]
+    datasets:[{data:[npsBase-19,npsBase-12,npsBase-8,npsBase-11,npsBase-5,npsBase],borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.15)',borderWidth:2,fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#2563eb'}]
   },options:{plugins:{legend:{display:false}},scales:{y:{ticks:{font:{size:10}},grid:{color:'#f0efeb'}},x:{ticks:{font:{size:10}},grid:{display:false}}},animation:{duration:0}}});
 
   document.getElementById('detailNpsResponses').innerHTML = npsResponses.slice(0,3).map(r=>`
-    <div style="padding:12px;border:1px solid var(--gray-100);border-radius:8px;margin-bottom:8px">
+    <div style="padding:12px;border:1px solid var(--g100);border-radius:8px;margin-bottom:8px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
         <div>
           <span style="font-weight:600;font-size:.82rem">${r.name}</span>
-          <span style="font-size:.72rem;color:var(--gray-400);margin-left:6px">${r.company}</span>
+          <span style="font-size:.72rem;color:var(--g400);margin-left:6px">${r.company}</span>
         </div>
         <div class="nps-badge nps-${r.score}">${r.score}</div>
       </div>
-      <div style="font-size:.78rem;color:var(--gray-600);line-height:1.4">"${r.text}"</div>
-      <div style="font-size:.7rem;color:var(--gray-400);margin-top:6px">${r.date}</div>
+      <div style="font-size:.78rem;color:var(--g600);line-height:1.4">"${r.text}"</div>
+      <div style="font-size:.7rem;color:var(--g400);margin-top:6px">${r.date}</div>
     </div>`).join('');
 
   document.getElementById('detailNotes').innerHTML = [
@@ -378,13 +378,13 @@ function openCustomer(id){
     {date:'Mar 20, 2026',author:'Priya Mehta',content:'Coverage call. Avinash out — I covered. Discussed new feature requests: bulk export, SSO integration. Passed to product team.'},
     {date:'Feb 15, 2026',author:'Avinash Singh',content:'Onboarding milestone reached — all 50 users activated. Health score jumped from 55 to 68. On track for strong renewal.'}
   ].map(n=>`
-    <div style="padding:14px;border-bottom:1px solid var(--gray-100)">
+    <div style="padding:14px;border-bottom:1px solid var(--g100)">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-        <div style="width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700">${n.author.split(' ').map(w=>w[0]).join('')}</div>
+        <div style="width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700">${n.author.split(' ').map(w=>w[0]).join('')}</div>
         <span style="font-weight:600;font-size:.8rem">${n.author}</span>
-        <span style="font-size:.7rem;color:var(--gray-400);margin-left:auto">${n.date}</span>
+        <span style="font-size:.7rem;color:var(--g400);margin-left:auto">${n.date}</span>
       </div>
-      <div style="font-size:.8rem;color:var(--gray-600);line-height:1.5">${n.content}</div>
+      <div style="font-size:.8rem;color:var(--g600);line-height:1.5">${n.content}</div>
     </div>`).join('');
 
   switchDetailTab(document.querySelector('#detailTabs .tab-btn'),'overview');
@@ -436,7 +436,7 @@ function renderWeightChart(){
   const ctx = document.getElementById('weightChart').getContext('2d');
   weightChartInst = new Chart(ctx,{
     type:'doughnut',
-    data:{labels:Object.keys(weights),datasets:[{data:Object.values(weights),backgroundColor:['#3b82f6','#22c55e','#C9A84C','#f59e0b','#8b5cf6'],borderWidth:0,hoverOffset:6}]},
+    data:{labels:Object.keys(weights),datasets:[{data:Object.values(weights),backgroundColor:['#3b82f6','#22c55e','#1F4E79','#f59e0b','#8b5cf6'],borderWidth:0,hoverOffset:6}]},
     options:{plugins:{legend:{position:'bottom',labels:{font:{size:11},padding:12}}},cutout:'55%'}
   });
 }
@@ -451,7 +451,7 @@ function renderHealthTable(){
   document.getElementById('healthTableBody').innerHTML = sorted.map(c=>`
     <tr>
       <td><div style="display:flex;align-items:center;gap:8px">
-        <div style="width:26px;height:26px;border-radius:6px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700">${c.logo}</div>
+        <div style="width:26px;height:26px;border-radius:6px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700">${c.logo}</div>
         <span style="font-weight:500">${c.name}</span>
       </div></td>
       <td>${healthBadge(c.health)}</td>
@@ -480,7 +480,7 @@ function renderPlaybooks(){
           <div class="playbook-meta">Trigger: ${p.trigger} · ${p.accounts} accounts · ${p.completion}% completion · Modified ${p.modified}</div>
         </div>
         <div style="display:flex;align-items:center;gap:10px">
-          <div style="width:80px;height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden">
+          <div style="width:80px;height:6px;background:var(--g100);border-radius:3px;overflow:hidden">
             <div style="width:${p.completion}%;height:100%;background:${p.completion>60?'var(--green)':p.completion>30?'var(--yellow)':'var(--red)'};border-radius:3px"></div>
           </div>
           <span class="badge badge-green" style="font-size:.65rem">${p.status}</span>
@@ -489,12 +489,12 @@ function renderPlaybooks(){
       </div>
       <div class="playbook-body" id="body-${p.id}">
         <div style="padding:12px 0">
-          <div style="font-size:.78rem;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Steps</div>
+          <div style="font-size:.78rem;font-weight:600;color:var(--g400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Steps</div>
           ${p.steps.map((s,i)=>`<div class="step-item">
             <div class="step-num">${i+1}</div>
             <div>
-              <div class="step-text" style="${s.done?'text-decoration:line-through;color:var(--gray-400)':''}">${s.text}</div>
-              <div class="step-owner">Owner: ${s.owner} ${s.done?'· ✅ Done':''}</div>
+              <div class="step-text" style="${s.done?'text-decoration:line-through;color:var(--g400)':''}">${s.text}</div>
+              <div class="step-owner">Owner: ${s.owner} ${s.done?'· Done':''}</div>
             </div>
           </div>`).join('')}
         </div>
@@ -522,8 +522,8 @@ function renderNpsTable(){
       <td><div style="font-weight:600;font-size:.82rem">${r.name}</div></td>
       <td>${r.company}</td>
       <td><div class="nps-badge nps-${r.score}">${r.score}</div></td>
-      <td style="max-width:300px"><span style="font-size:.78rem;color:var(--gray-600)">"${r.text}"</span></td>
-      <td><span style="font-size:.78rem;color:var(--gray-400)">${r.date}</span></td>
+      <td style="max-width:300px"><span style="font-size:.78rem;color:var(--g600)">"${r.text}"</span></td>
+      <td><span style="font-size:.78rem;color:var(--g400)">${r.date}</span></td>
     </tr>`).join('');
 }
 
@@ -539,7 +539,7 @@ function renderTasks(){
       <div class="task-item" id="task-${t.id}">
         <div class="task-check ${t.done?'checked':''}" onclick="toggleTaskCheck(${t.id})"></div>
         <div style="flex:1">
-          <div class="task-title" style="${t.done?'text-decoration:line-through;color:var(--gray-400)':''}">${t.title}</div>
+          <div class="task-title" style="${t.done?'text-decoration:line-through;color:var(--g400)':''}">${t.title}</div>
           <div class="task-meta">${t.account} · ${t.assignee} · Due ${t.due} · <span class="priority-${t.priority==='high'?'high':t.priority==='med'?'med':'low'}">${t.priority.toUpperCase()}</span></div>
         </div>
         <button class="btn btn-sm btn-secondary" style="margin-left:auto;flex-shrink:0" onclick="showTaskDetail(${t.id})">Details</button>
@@ -559,7 +559,7 @@ function toggleCheck(el){ el.classList.toggle('checked'); }
 function renderCsmLeaderboard(){
   document.getElementById('csmLeaderboard').innerHTML = csmLeaderboard.map(c=>`
     <tr>
-      <td><div style="width:24px;height:24px;border-radius:50%;background:${c.rank===1?'var(--gold)':c.rank===2?'var(--gray-200)':c.rank===3?'#cd7f32':'var(--gray-100)'};display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:${c.rank<=3?'var(--navy)':'var(--gray-600)'}">${c.rank}</div></td>
+      <td><div style="width:24px;height:24px;border-radius:50%;background:${c.rank===1?'var(--navy)':c.rank===2?'var(--g200)':c.rank===3?'#60a5fa':'var(--g100)'};display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:${c.rank<=2?'#fff':'var(--g600)'}">${c.rank}</div></td>
       <td><span style="font-weight:600">${c.name}</span></td>
       <td>${c.accounts}</td>
       <td>${healthBadge(c.health)}</td>
@@ -597,7 +597,7 @@ function initDashboardCharts(){
   new Chart(document.getElementById('nrrChart').getContext('2d'),{
     type:'bar',
     data:{labels:['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'],
-      datasets:[{data:[104,107,109,108,111,112],backgroundColor:['#C9A84C99','#C9A84C99','#C9A84C99','#C9A84C99','#C9A84C99','#C9A84C'],borderRadius:6}]},
+      datasets:[{data:[104,107,109,108,111,112],backgroundColor:['rgba(37,99,235,.6)','rgba(37,99,235,.6)','rgba(37,99,235,.6)','rgba(37,99,235,.6)','rgba(37,99,235,.6)','#2563eb'],borderRadius:6}]},
     options:{plugins:{legend:{display:false}},scales:{y:{min:95,max:120,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'#f0efeb'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}
   });
 }
@@ -606,7 +606,7 @@ function initNpsTrendChart(){
   new Chart(document.getElementById('npsTrendChart').getContext('2d'),{
     type:'line',
     data:{labels:['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'],
-      datasets:[{data:[31,38,42,39,44,47],borderColor:'#C9A84C',backgroundColor:'rgba(201,168,76,.15)',borderWidth:2.5,fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#C9A84C'}]},
+      datasets:[{data:[31,38,42,39,44,47],borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.15)',borderWidth:2.5,fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#2563eb'}]},
     options:{plugins:{legend:{display:false}},scales:{y:{min:20,max:60,ticks:{font:{size:10}},grid:{color:'#f0efeb'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}
   });
 }
@@ -615,7 +615,7 @@ function initReportCharts(){
   new Chart(document.getElementById('reportNrrChart').getContext('2d'),{
     type:'bar',
     data:{labels:['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'],
-      datasets:[{label:'NRR %',data:[104,107,109,108,111,112],backgroundColor:'#C9A84C',borderRadius:8}]},
+      datasets:[{label:'NRR %',data:[104,107,109,108,111,112],backgroundColor:'#1F4E79',borderRadius:8}]},
     options:{plugins:{legend:{display:false}},scales:{y:{min:95,max:120,ticks:{callback:v=>v+'%',font:{size:11}},grid:{color:'#f0efeb'}},x:{ticks:{font:{size:11}},grid:{display:false}}}}
   });
   new Chart(document.getElementById('riskSegChart').getContext('2d'),{
@@ -674,10 +674,10 @@ window.addEventListener('load',()=>{
 // ============================================================
 function showToast(msg, type='success'){
   const colors={success:'var(--green)',error:'var(--red)',info:'var(--blue)',warning:'var(--yellow)'};
-  const icons={success:'✅',error:'❌',info:'ℹ️',warning:'⚠️'};
+  const icons={success:'<i class="bi bi-check-circle-fill" style="color:var(--green)"></i>',error:'<i class="bi bi-x-circle-fill" style="color:var(--red)"></i>',info:'<i class="bi bi-info-circle-fill" style="color:var(--blue)"></i>',warning:'<i class="bi bi-exclamation-triangle-fill" style="color:var(--yellow)"></i>'};
   const toast = document.createElement('div');
-  toast.style.cssText=`background:#fff;border:1px solid var(--gray-200);border-left:4px solid ${colors[type]};border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.1);min-width:280px;animation:toastIn .2s ease`;
-  toast.innerHTML=`<span style="font-size:1rem">${icons[type]}</span><span style="font-size:.82rem;font-weight:500;color:var(--gray-800);flex:1">${msg}</span><span style="cursor:pointer;color:var(--gray-400);font-size:.85rem;line-height:1" onclick="this.parentElement.remove()">✕</span>`;
+  toast.style.cssText=`background:#fff;border:1px solid var(--g200);border-left:4px solid ${colors[type]};border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.1);min-width:280px;animation:toastIn .2s ease`;
+  toast.innerHTML=`<span style="font-size:15px">${icons[type]}</span><span style="font-size:.82rem;font-weight:500;color:var(--g800);flex:1">${msg}</span><span style="cursor:pointer;color:var(--g400);font-size:.85rem;line-height:1" onclick="this.parentElement.remove()">✕</span>`;
   document.getElementById('toastContainer').appendChild(toast);
   setTimeout(()=>{ if(toast.parentElement) toast.style.animation='toastOut .2s ease forwards'; setTimeout(()=>toast.remove(),200); }, 4000);
 }
@@ -697,17 +697,17 @@ function renderNotifPanel(){
   if(!list) return;
   list.innerHTML = notifications.length
     ? notifications.map(n=>`
-      <div style="padding:14px 20px;border-bottom:1px solid var(--gray-100);cursor:pointer;background:${n.read?'#fff':'#fffbf0'}" onclick="handleNotifClick(${n.id})">
+      <div style="padding:14px 20px;border-bottom:1px solid var(--g100);cursor:pointer;background:${n.read?'#fff':'#eff6ff'}" onclick="handleNotifClick(${n.id})">
         <div style="display:flex;align-items:flex-start;gap:10px">
-          <span style="font-size:1rem;margin-top:1px">${n.icon}</span>
+          <span style="font-size:15px;margin-top:1px">${n.icon}</span>
           <div style="flex:1">
-            <div style="font-size:.8rem;color:var(--gray-800);line-height:1.4;${n.read?'':'font-weight:500'}">${n.text}</div>
-            <div style="font-size:.7rem;color:var(--gray-400);margin-top:3px">${n.time}</div>
+            <div style="font-size:.8rem;color:var(--g800);line-height:1.4;${n.read?'':'font-weight:500'}">${n.text}</div>
+            <div style="font-size:.7rem;color:var(--g400);margin-top:3px">${n.time}</div>
           </div>
-          ${!n.read?'<div style="width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:4px"></div>':''}
+          ${!n.read?'<div style="width:7px;height:7px;border-radius:50%;background:#60a5fa;flex-shrink:0;margin-top:4px"></div>':''}
         </div>
       </div>`).join('')
-    : '<div style="padding:32px 20px;text-align:center;color:var(--gray-400);font-size:.82rem">No notifications</div>';
+    : '<div style="padding:32px 20px;text-align:center;color:var(--g400);font-size:.82rem">No notifications</div>';
 
   const unread = notifications.filter(n=>!n.read).length;
   const badge = document.querySelector('.notif-badge');
@@ -760,7 +760,7 @@ let editingAccountId = null;
 
 function openNewAccountModal(){
   editingAccountId = null;
-  document.getElementById('accountModalTitle').textContent = '➕ Add New Account';
+  document.getElementById('accountModalTitle').textContent = 'Add New Account';
   document.getElementById('acct-name').value='';
   document.getElementById('acct-arr').value='';
   document.getElementById('acct-renewal').value='';
@@ -771,7 +771,7 @@ function openEditAccountModal(id){
   const c = customers.find(x=>x.id===id);
   if(!c) return;
   editingAccountId = id;
-  document.getElementById('accountModalTitle').textContent = '✏️ Edit Account';
+  document.getElementById('accountModalTitle').textContent = 'Edit Account';
   document.getElementById('acct-name').value = c.name;
   document.getElementById('acct-industry').value = c.industry;
   document.getElementById('acct-arr').value = c.arr;
@@ -849,9 +849,9 @@ function showTaskDetail(id){
     <div style="margin-bottom:16px">
       <div style="font-size:.95rem;font-weight:600;color:var(--navy);margin-bottom:12px;line-height:1.4">${t.title}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        ${[['Account',t.account],['Assignee',t.assignee],['Due Date',t.due],['Priority',t.priority.toUpperCase()],['Group',t.group.charAt(0).toUpperCase()+t.group.slice(1)],['Status',t.done?'✅ Complete':'⏳ Open']].map(([l,v])=>`
-        <div style="padding:10px;background:var(--gray-bg);border-radius:8px">
-          <div style="font-size:.68rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px">${l}</div>
+        ${[['Account',t.account],['Assignee',t.assignee],['Due Date',t.due],['Priority',t.priority.toUpperCase()],['Group',t.group.charAt(0).toUpperCase()+t.group.slice(1)],['Status',t.done?'Complete':'Open']].map(([l,v])=>`
+        <div style="padding:10px;background:var(--g50);border-radius:8px">
+          <div style="font-size:.68rem;color:var(--g400);text-transform:uppercase;letter-spacing:.5px">${l}</div>
           <div style="font-size:.84rem;font-weight:500;margin-top:3px">${v}</div>
         </div>`).join('')}
       </div>
@@ -920,7 +920,7 @@ function openEditPlaybookModal(id){
   const p = playbooksData.find(x=>x.id===id);
   if(!p) return;
   editingPlaybookId = id;
-  document.getElementById('playbookModalTitle').textContent = '✏️ Edit Playbook';
+  document.getElementById('playbookModalTitle').textContent = 'Edit Playbook';
   document.getElementById('playbookModalSaveBtn').textContent = 'Save Changes';
   document.getElementById('pb-name').value = p.name;
   document.getElementById('pb-desc').value = '';
@@ -937,10 +937,10 @@ function savePlaybook(){
     showToast('Playbook updated','success');
   } else {
     const newId = Math.max(...playbooksData.map(x=>x.id))+1;
-    playbooksData.push({id:newId,name,icon:'📋',trigger:document.getElementById('pb-trigger').value,accounts:0,completion:0,modified:'May 3, 2026',status:'Active',steps:[]});
+    playbooksData.push({id:newId,name,icon:'<i class="bi bi-journal-text"></i>',trigger:document.getElementById('pb-trigger').value,accounts:0,completion:0,modified:'May 3, 2026',status:'Active',steps:[]});
     showToast('Playbook created','success');
   }
-  document.getElementById('playbookModalTitle').textContent = '📋 Create New Playbook';
+  document.getElementById('playbookModalTitle').textContent = 'Create New Playbook';
   document.getElementById('playbookModalSaveBtn').textContent = 'Create Playbook';
   closeModal('playbookModal');
   renderPlaybooks();
@@ -961,45 +961,45 @@ function duplicatePlaybook(id){
 function openReportDetail(type){
   const details = {
     churn:{
-      title:'📉 Churn Risk Report',
-      content:`<div style="margin-bottom:16px"><div style="font-size:.82rem;color:var(--gray-600);margin-bottom:12px">18 accounts are currently at risk, representing <strong style="color:var(--red)">$1.24M ARR</strong>.</div>
+      title:'Churn Risk Report',
+      content:`<div style="margin-bottom:16px"><div style="font-size:.82rem;color:var(--g600);margin-bottom:12px">18 accounts are currently at risk, representing <strong style="color:var(--red)">$1.24M ARR</strong>.</div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px">
           ${[['Critical (<20)','3 accounts','$142K ARR'],['High Risk (20–39)','7 accounts','$642K ARR'],['Watch (40–50)','8 accounts','$456K ARR']].map(([l,a,r])=>`
-          <div style="padding:12px;background:var(--gray-bg);border-radius:8px;text-align:center">
-            <div style="font-size:.7rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">${l}</div>
+          <div style="padding:12px;background:var(--g50);border-radius:8px;text-align:center">
+            <div style="font-size:.7rem;color:var(--g400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">${l}</div>
             <div style="font-size:1.1rem;font-weight:700;color:var(--red)">${a}</div>
-            <div style="font-size:.75rem;color:var(--gray-600)">${r}</div>
+            <div style="font-size:.75rem;color:var(--g600)">${r}</div>
           </div>`).join('')}
         </div>
-        <div style="font-size:.8rem;font-weight:600;color:var(--gray-800);margin-bottom:8px">Top At-Risk Accounts</div>
+        <div style="font-size:.8rem;font-weight:600;color:var(--g800);margin-bottom:8px">Top At-Risk Accounts</div>
         ${customers.filter(c=>c.status==='risk').map(c=>`
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--gray-100)">
-          <div style="width:28px;height:28px;border-radius:6px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700">${c.logo}</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--g100)">
+          <div style="width:28px;height:28px;border-radius:6px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700">${c.logo}</div>
           <span style="font-weight:500;flex:1">${c.name}</span>
           ${healthBadge(c.health)}
-          <span style="font-size:.78rem;color:var(--gray-600)">$${(c.arr/1000).toFixed(0)}K ARR</span>
+          <span style="font-size:.78rem;color:var(--g600)">$${(c.arr/1000).toFixed(0)}K ARR</span>
         </div>`).join('')}</div>`
     },
     nrr:{
-      title:'💹 NRR Analysis',
+      title:'NRR Analysis',
       content:`<div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
         ${[['Expansion ARR','$284K','from upsells'],['Contraction ARR','$42K','downgrades'],['Net Churn ARR','$18K','0 full churns']].map(([l,v,s])=>`
-        <div style="padding:12px;background:var(--gray-bg);border-radius:8px;text-align:center">
-          <div style="font-size:.7rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">${l}</div>
+        <div style="padding:12px;background:var(--g50);border-radius:8px;text-align:center">
+          <div style="font-size:.7rem;color:var(--g400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">${l}</div>
           <div style="font-size:1.2rem;font-weight:700;color:var(--navy)">${v}</div>
           <div style="font-size:.72rem;color:var(--green);margin-top:2px">${s}</div>
         </div>`).join('')}
         </div>
         <div style="padding:14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:.82rem;color:#15803d">
-          💡 NRR of 112% means for every $1 you had last quarter, you now have $1.12 — expansion is outpacing churn.
+          NRR of 112% means for every $1 you had last quarter, you now have $1.12 — expansion is outpacing churn.
         </div></div>`
     },
     csm:{
-      title:'🏆 CSM Performance',
+      title:'CSM Performance',
       content:`<div class="table-wrap"><table>
         <thead><tr><th>Rank</th><th>CSM</th><th>Accounts</th><th>Avg Health</th><th>NRR</th><th>Tasks Done</th><th>Renewals Won</th></tr></thead>
         <tbody>${csmLeaderboard.map(c=>`<tr>
-          <td><div style="width:24px;height:24px;border-radius:50%;background:${c.rank===1?'var(--gold)':c.rank===2?'var(--gray-200)':'#cd7f32'};display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--navy)">${c.rank}</div></td>
+          <td><div style="width:24px;height:24px;border-radius:50%;background:${c.rank===1?'var(--navy)':c.rank===2?'var(--g200)':'#60a5fa'};display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:${c.rank===2?'var(--g600)':'#fff'}">${c.rank}</div></td>
           <td><span style="font-weight:600">${c.name}</span></td>
           <td>${c.accounts}</td><td>${healthBadge(c.health)}</td>
           <td><span style="color:var(--green);font-weight:600">${c.nrr}%</span></td>
@@ -1007,20 +1007,20 @@ function openReportDetail(type){
         </tr>`).join('')}</tbody></table></div>`
     },
     adoption:{
-      title:'📱 Product Adoption Report',
+      title:'Product Adoption Report',
       content:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
         ${[['DAU / MAU','68%','↑ 4% this month'],['Feature Activation','82%','Core features used'],['Avg Sessions / Week','4.2','Per active user'],['Power Users','23%','Daily heavy users']].map(([l,v,s])=>`
-        <div style="padding:14px;background:var(--gray-bg);border-radius:8px">
-          <div style="font-size:.7rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">${l}</div>
+        <div style="padding:14px;background:var(--g50);border-radius:8px">
+          <div style="font-size:.7rem;color:var(--g400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">${l}</div>
           <div style="font-size:1.4rem;font-weight:700;color:var(--navy)">${v}</div>
           <div style="font-size:.72rem;color:var(--green);margin-top:2px">${s}</div>
         </div>`).join('')}
         </div>
-        <div style="font-size:.8rem;font-weight:600;color:var(--gray-800);margin-bottom:8px">Adoption by Segment</div>
+        <div style="font-size:.8rem;font-weight:600;color:var(--g800);margin-bottom:8px">Adoption by Segment</div>
         ${[['Enterprise (>$150K ARR)','84%'],['Mid-Market ($50K–$150K)','71%'],['SMB (<$50K)','52%']].map(([seg,pct])=>`
-        <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--gray-100)">
-          <span style="font-size:.8rem;width:200px;color:var(--gray-600)">${seg}</span>
-          <div style="flex:1;height:7px;background:var(--gray-100);border-radius:4px;overflow:hidden"><div style="width:${pct};height:100%;background:var(--blue);border-radius:4px"></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--g100)">
+          <span style="font-size:.8rem;width:200px;color:var(--g600)">${seg}</span>
+          <div style="flex:1;height:7px;background:var(--g100);border-radius:4px;overflow:hidden"><div style="width:${pct};height:100%;background:var(--blue);border-radius:4px"></div></div>
           <span style="font-size:.8rem;font-weight:600;width:36px;text-align:right">${pct}</span>
         </div>`).join('')}</div>`
     }
