@@ -300,7 +300,7 @@ function openCustomer(id){
     datasets:[{data:[c.health+15,c.health+10,c.health+5,c.health+8,c.health+3,c.health],
       borderColor:healthColor(c.health),backgroundColor:healthColor(c.health)+'20',
       borderWidth:2,fill:true,tension:.4,pointRadius:3,pointBackgroundColor:healthColor(c.health)}]
-  },options:{plugins:{legend:{display:false}},scales:{y:{min:0,max:100,ticks:{font:{size:10}},grid:{color:'#f0efeb'}},x:{ticks:{font:{size:10}},grid:{display:false}}},animation:{duration:0}}});
+  },options:{plugins:{legend:{display:false}},scales:{y:{min:0,max:100,ticks:{font:{size:10}},grid:{color:'#e2e8f0'}},x:{ticks:{font:{size:10}},grid:{display:false}}},animation:{duration:0}}});
 
   document.getElementById('detailTimeline').innerHTML = [
     {date:'Apr 30, 2026',title:'Health Score Alert',desc:'Score dropped from 58 to '+c.health+'% — automated alert triggered'},
@@ -357,7 +357,7 @@ function openCustomer(id){
   detailNpsChartInst = new Chart(nctx,{type:'line',data:{
     labels:['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'],
     datasets:[{data:[npsBase-19,npsBase-12,npsBase-8,npsBase-11,npsBase-5,npsBase],borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.15)',borderWidth:2,fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#2563eb'}]
-  },options:{plugins:{legend:{display:false}},scales:{y:{ticks:{font:{size:10}},grid:{color:'#f0efeb'}},x:{ticks:{font:{size:10}},grid:{display:false}}},animation:{duration:0}}});
+  },options:{plugins:{legend:{display:false}},scales:{y:{ticks:{font:{size:10}},grid:{color:'#e2e8f0'}},x:{ticks:{font:{size:10}},grid:{display:false}}},animation:{duration:0}}});
 
   document.getElementById('detailNpsResponses').innerHTML = npsResponses.slice(0,3).map(r=>`
     <div style="padding:12px;border:1px solid var(--g100);border-radius:8px;margin-bottom:8px">
@@ -597,8 +597,8 @@ function initDashboardCharts(){
   new Chart(document.getElementById('nrrChart').getContext('2d'),{
     type:'bar',
     data:{labels:['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'],
-      datasets:[{data:[104,107,109,108,111,112],backgroundColor:['rgba(37,99,235,.6)','rgba(37,99,235,.6)','rgba(37,99,235,.6)','rgba(37,99,235,.6)','rgba(37,99,235,.6)','#2563eb'],borderRadius:6}]},
-    options:{plugins:{legend:{display:false}},scales:{y:{min:95,max:120,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'#f0efeb'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}
+      datasets:[{data:[104,107,109,108,111,112],backgroundColor:'#1F4E79',borderRadius:6}]},
+    options:{plugins:{legend:{display:false}},scales:{y:{min:95,max:120,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'#e2e8f0'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}
   });
 }
 
@@ -606,8 +606,8 @@ function initNpsTrendChart(){
   new Chart(document.getElementById('npsTrendChart').getContext('2d'),{
     type:'line',
     data:{labels:['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'],
-      datasets:[{data:[31,38,42,39,44,47],borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.15)',borderWidth:2.5,fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#2563eb'}]},
-    options:{plugins:{legend:{display:false}},scales:{y:{min:20,max:60,ticks:{font:{size:10}},grid:{color:'#f0efeb'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}
+      datasets:[{data:[31,38,42,39,44,47],borderColor:'#1F4E79',backgroundColor:'rgba(31,78,121,.12)',borderWidth:2,fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#1F4E79'}]},
+    options:{plugins:{legend:{display:false}},scales:{y:{min:20,max:60,ticks:{font:{size:10}},grid:{color:'#e2e8f0'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}
   });
 }
 
@@ -616,7 +616,7 @@ function initReportCharts(){
     type:'bar',
     data:{labels:['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'],
       datasets:[{label:'NRR %',data:[104,107,109,108,111,112],backgroundColor:'#1F4E79',borderRadius:8}]},
-    options:{plugins:{legend:{display:false}},scales:{y:{min:95,max:120,ticks:{callback:v=>v+'%',font:{size:11}},grid:{color:'#f0efeb'}},x:{ticks:{font:{size:11}},grid:{display:false}}}}
+    options:{plugins:{legend:{display:false}},scales:{y:{min:95,max:120,ticks:{callback:v=>v+'%',font:{size:11}},grid:{color:'#e2e8f0'}},x:{ticks:{font:{size:11}},grid:{display:false}}}}
   });
   new Chart(document.getElementById('riskSegChart').getContext('2d'),{
     type:'doughnut',
